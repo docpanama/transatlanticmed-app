@@ -875,7 +875,7 @@
         if (!dd689HasSignature) throw new Error("Signature is required to sign.");
       }
 
-      var templateRes = await fetch("assets/dd689.pdf");
+      var templateRes = await fetch("assets/dd689.pdf?v=20261128f");
       if (!templateRes.ok) throw new Error("DD689 template did not load.");
       var pdf = await PDFLib.PDFDocument.load(await templateRes.arrayBuffer(), { ignoreEncryption: true });
       var form = pdf.getForm();
@@ -911,7 +911,10 @@
       setPdfCheck(form, dd689Fields.hospital, disposition === "HOSPITAL");
       setPdfCheck(form, dd689Fields.other, disposition === "OTHER");
       try { form.updateFieldAppearances(font); } catch (_) { /* keep values */ }
-      try { form.flatten(); } catch (_) { /* keep editable form if flatten fails */ }
+      try {
+        form.flatten();
+        pdf.catalog.delete(PDFLib.PDFName.of("AcroForm"));
+      } catch (_) { /* keep form if flatten fails */ }
 
       var page = pdf.getPages()[0];
       var org = $("dd689-organization").value.trim();
