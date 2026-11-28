@@ -240,6 +240,7 @@ app.post('/api/chat', async (req, res) => {
       instructions: sessionInstructions(session),
       history: session.history,
       vectorStoreId: vectorStoreIdFor(session.tool),
+      maxResults: session.tool === 'aitmc' ? 10 : 5,
     });
   } catch (err) {
     // Don't leak provider internals; keep the turn out of history so a

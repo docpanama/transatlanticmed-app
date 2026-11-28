@@ -44,7 +44,7 @@ function extractText(data) {
   return chunks.join('');
 }
 
-async function callResponsesOnce({ instructions, input, vectorStoreId, temperature }) {
+async function callResponsesOnce({ instructions, input, vectorStoreId, temperature, maxResults }) {
   const body = {
     model: config.openaiModel,
     instructions,
@@ -56,7 +56,7 @@ async function callResponsesOnce({ instructions, input, vectorStoreId, temperatu
     body.tools = [{
       type: 'file_search',
       vector_store_ids: [vectorStoreId],
-      max_num_results: 5,
+      max_num_results: maxResults || 5,
     }];
   }
 
@@ -81,7 +81,7 @@ async function callResponsesOnce({ instructions, input, vectorStoreId, temperatu
 
 // history: [{ role: 'user'|'assistant', content: string }, ...]
 // Returns the assistant's reply text.
-async function chatCompletion({ instructions, history, vectorStoreId }) {
+async function chatCompletion({ instructions, history, vectorStoreId, maxResults }) {
   // The Responses API distinguishes content by role: user messages carry
   // input_text, assistant messages carry output_text. Sending an assistant
   // message as input_text is a 400 — which broke every second turn (turn 1
@@ -92,14 +92,14 @@ async function chatCompletion({ instructions, history, vectorStoreId }) {
   }));
   const temperature = config.openaiTemperature;
   try {
-    return await callResponsesOnce({ instructions, input, vectorStoreId, temperature });
+    return await callResponsesOnce({ instructions, input, vectorStoreId, temperature, maxResults });
   } catch (err) {
     // GPT-5 reasoning models reject non-default temperature: retry once
     // without it rather than failing the whole turn.
     if (err.status === 400 && temperature !== null
       && /temperature/i.test(err.message || '')) {
       console.warn('[openai] temperature rejected by model; retrying without temperature');
-      return await callResponsesOnce({ instructions, input, vectorStoreId, temperature: null });
+      return await callResponsesOnce({ instructions, input, vectorStoreId, temperature: null, maxResults });
     }
     throw err;
   }
