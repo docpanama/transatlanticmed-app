@@ -34,7 +34,9 @@
     sessionEnded: false,
     aarPending: false,
     aarDone: false,
-    dd689Payload: null
+    dd689Payload: null,
+    dd689EncounterId: null,
+    dd689PdfFile: null
   };
 
   // ---- DOM helpers ----
@@ -540,6 +542,11 @@
     hide($("aar-panel"));
     hide($("aar-complete"));
     hide($("vitals-panel"));
+    hide($("dd689-panel"));
+    hide($("dd689-form-panel"));
+    state.dd689Payload = null;
+    state.dd689EncounterId = null;
+    state.dd689PdfFile = null;
     clearError($("chat-error"));
     // No scenario in clinical decision support mode, so there is nothing
     // to end — the End scenario button only belongs on scenario sessions.
@@ -697,11 +704,20 @@
   });
 
   // ---- DD689 ----
+  function makeEncounterId() {
+    var alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    var bytes = new Uint8Array(8);
+    crypto.getRandomValues(bytes);
+    return Array.from(bytes, function (b) { return alphabet[b % alphabet.length]; }).join("");
+  }
+
   function showDd689(payload) {
     state.dd689Payload = payload;
+    state.dd689EncounterId = makeEncounterId();
+    state.dd689PdfFile = null;
     $("dd689-summary").textContent = payload.provider_now
-      ? "Provider Now. A DD689 draft can be prepared for provider signature."
-      : "Plan and disposition are ready. Review and sign the DD689.";
+      ? "Provider Now. Encounter " + state.dd689EncounterId + ". A DD689 draft can be prepared for provider signature."
+      : "Plan and disposition are ready. Encounter " + state.dd689EncounterId + ". Review and sign the DD689.";
     $("dd689-open-btn").textContent = payload.provider_now ? "Prepare provider draft" : "Generate DD689";
     show($("dd689-panel"));
     $("dd689-panel").scrollIntoView({ block: "nearest" });
@@ -712,6 +728,12 @@
     var now = new Date();
     var ymd = now.getFullYear() + String(now.getMonth() + 1).padStart(2, "0") + String(now.getDate()).padStart(2, "0");
     $("dd689-date").value = ymd;
+    $("dd689-encounter-id").value = state.dd689EncounterId || "";
+    $("dd689-patient-name").value = "";
+    $("dd689-dod-id").value = "";
+    $("dd689-grade").value = "";
+    $("dd689-organization").value = "";
+    hide($("dd689-download"));
     $("dd689-condition-type").value = p.condition_type === "injury" ? "injury" : "illness";
     $("dd689-condition").value = p.medical_condition || "";
     $("dd689-disposition").value = p.dd689_disposition || "DUTY";
@@ -771,61 +793,177 @@
     dd689HasSignature = false;
   });
 
+  var dd689Fields = {
+    illness: "form1[0].page1[0].Block1[0].ill[0]",
+    injury: "form1[0].page1[0].Block1[0].inj[0]",
+    condition: "form1[0].page1[0].Block1[0].TextField1[0]",
+    date: "form1[0].page1[0].Block2[0]",
+    patientName: "form1[0].page1[0].Block3-5[0].PatientName[0]",
+    dodId: "form1[0].page1[0].Block3-5[0].DoDId[0]",
+    grade: "form1[0].page1[0].Block3-5[0].Grade[0]",
+    organization: "form1[0].page1[0].Block6[0]",
+    lodNo: "form1[0].page1[0].medicOfficer[0].Block10[0].No[0]",
+    lodYes: "form1[0].page1[0].medicOfficer[0].Block10[0].Yes[0]",
+    duty: "form1[0].page1[0].medicOfficer[0].Block11[0].Checklist[0].duty[0]",
+    quarters: "form1[0].page1[0].medicOfficer[0].Block11[0].Checklist[0].quarter[0]",
+    sickbay: "form1[0].page1[0].medicOfficer[0].Block11[0].Checklist[0].sickbay[0]",
+    hospital: "form1[0].page1[0].medicOfficer[0].Block11[0].Checklist[0].hospital[0]",
+    other: "form1[0].page1[0].medicOfficer[0].Block11[0].Checklist[0].other[0]",
+    remarks: "form1[0].page1[0].medicOfficer[0].Remarks12[0]"
+  };
+
+  function cleanPdfText(value, max) {
+    return String(value || "").replace(/\s+/g, " ").trim().slice(0, max || 2000);
+  }
+
+  function setPdfText(form, name, value) {
+    try {
+      var field = form.getTextField(name);
+      field.setText(cleanPdfText(value, 2000));
+      field.setFontSize(9);
+    } catch (_) { /* field absent */ }
+  }
+
+  function setPdfCheck(form, name, checked) {
+    try {
+      var field = form.getCheckBox(name);
+      if (checked) field.check(); else field.uncheck();
+    } catch (_) { /* field absent */ }
+  }
+
+  function wrapPdfText(text, font, size, maxWidth) {
+    var words = cleanPdfText(text, 500).split(" ").filter(Boolean);
+    var lines = [];
+    var line = "";
+    words.forEach(function (word) {
+      var next = line ? line + " " + word : word;
+      if (font.widthOfTextAtSize(next, size) > maxWidth && line) {
+        lines.push(line);
+        line = word;
+      } else {
+        line = next;
+      }
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function dataUrlBytes(dataUrl) {
+    var base64 = dataUrl.split(",")[1] || "";
+    var binary = atob(base64);
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+
   $("dd689-generate-btn").addEventListener("click", async function () {
     var p = state.dd689Payload || {};
     var btn = $("dd689-generate-btn");
     btn.disabled = true;
     try {
-      var body = {
-        slip: Object.assign({}, p, {
-          dd689_disposition: $("dd689-disposition").value,
-          other_disposition: $("dd689-other").value,
-          condition_type: $("dd689-condition-type").value,
-          medical_condition: $("dd689-condition").value,
-          remarks: $("dd689-remarks").value,
-          treatment_instructions: $("dd689-treatment").value,
-          quarters: $("dd689-quarters").value,
-          duty_limits: $("dd689-duty-limits").value,
-          return_precautions: $("dd689-return").value
-        }),
-        patient: {
-          name: $("dd689-patient-name").value,
-          dod_id: $("dd689-dod-id").value,
-          grade: $("dd689-grade").value,
-          organization: $("dd689-organization").value,
-          date: $("dd689-date").value,
-          line_of_duty: $("dd689-line-duty").value
-        },
-        medic: {
-          name: $("dd689-medic-name").value,
-          rank: $("dd689-medic-rank").value,
-          role: $("dd689-medic-role").value,
-          aem_reviewer: $("dd689-aem").value,
-          attested: $("dd689-attest").checked,
-          signature_data_url: dd689HasSignature ? dd689Canvas.toDataURL("image/png") : "",
-          signed_at: new Date().toISOString()
+      if (!window.PDFLib) throw new Error("PDF tools did not load. Reload the page and try again.");
+      var encounterId = state.dd689EncounterId || makeEncounterId();
+      state.dd689EncounterId = encounterId;
+      $("dd689-encounter-id").value = encounterId;
+      var last5 = $("dd689-dod-id").value.replace(/\D/g, "");
+      if (last5 && last5.length !== 5) throw new Error("Last 5 DoD ID must be 5 digits, or leave it blank.");
+      if (!p.provider_now) {
+        if (!$("dd689-medic-name").value.trim() || !$("dd689-medic-rank").value.trim()) {
+          throw new Error("Medic name and rank are required to sign.");
         }
-      };
-      var res = await fetch(PROXY_URL + "/api/dd689/generate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body)
-      });
-      if (!res.ok) {
-        var err = await res.json().catch(function () { return {}; });
-        throw new Error(err.error || "Could not generate DD689.");
+        if (!$("dd689-attest").checked) throw new Error("Attestation is required to sign.");
+        if (!dd689HasSignature) throw new Error("Signature is required to sign.");
       }
-      var blob = await res.blob();
+
+      var templateRes = await fetch("assets/dd689.pdf");
+      if (!templateRes.ok) throw new Error("DD689 template did not load.");
+      var pdf = await PDFLib.PDFDocument.load(await templateRes.arrayBuffer(), { ignoreEncryption: true });
+      var form = pdf.getForm();
+      var font = await pdf.embedFont(PDFLib.StandardFonts.Helvetica);
+      var patientLabel = $("dd689-patient-name").value.trim();
+      var disposition = $("dd689-disposition").value;
+      var remarksParts = [];
+      if (p.protocol) remarksParts.push("Protocol: " + p.protocol);
+      if (p.adtmc_disposition) remarksParts.push("ADTMC disposition: " + p.adtmc_disposition);
+      if (disposition === "OTHER" && $("dd689-other").value.trim()) remarksParts.push("Other disposition: " + $("dd689-other").value.trim());
+      if ($("dd689-remarks").value.trim()) remarksParts.push($("dd689-remarks").value.trim());
+      if ($("dd689-treatment").value.trim()) remarksParts.push("Treatment: " + $("dd689-treatment").value.trim());
+      if ($("dd689-quarters").value.trim()) remarksParts.push("Quarters: " + $("dd689-quarters").value.trim());
+      if ($("dd689-duty-limits").value.trim()) remarksParts.push("Duty limits: " + $("dd689-duty-limits").value.trim());
+      if ($("dd689-return").value.trim()) remarksParts.push("Return if: " + $("dd689-return").value.trim());
+      if ($("dd689-aem").value.trim()) remarksParts.push("AEM reviewer: " + $("dd689-aem").value.trim());
+      remarksParts.push("Encounter ID: " + encounterId);
+
+      setPdfText(form, dd689Fields.condition, $("dd689-condition").value);
+      setPdfText(form, dd689Fields.date, $("dd689-date").value);
+      setPdfText(form, dd689Fields.patientName, patientLabel || ("Encounter " + encounterId));
+      setPdfText(form, dd689Fields.dodId, last5 ? ("•••••" + last5) : "");
+      setPdfText(form, dd689Fields.grade, $("dd689-grade").value);
+      setPdfText(form, dd689Fields.organization, "");
+      setPdfText(form, dd689Fields.remarks, remarksParts.join(" "));
+      setPdfCheck(form, dd689Fields.illness, $("dd689-condition-type").value === "illness");
+      setPdfCheck(form, dd689Fields.injury, $("dd689-condition-type").value === "injury");
+      setPdfCheck(form, dd689Fields.lodYes, $("dd689-line-duty").value === "yes");
+      setPdfCheck(form, dd689Fields.lodNo, $("dd689-line-duty").value === "no");
+      setPdfCheck(form, dd689Fields.duty, disposition === "DUTY");
+      setPdfCheck(form, dd689Fields.quarters, disposition === "QUARTERS");
+      setPdfCheck(form, dd689Fields.sickbay, disposition === "SICK BAY");
+      setPdfCheck(form, dd689Fields.hospital, disposition === "HOSPITAL");
+      setPdfCheck(form, dd689Fields.other, disposition === "OTHER");
+      try { form.updateFieldAppearances(font); } catch (_) { /* keep values */ }
+      try { form.flatten(); } catch (_) { /* keep editable form if flatten fails */ }
+
+      var page = pdf.getPages()[0];
+      var org = $("dd689-organization").value.trim();
+      if (org) {
+        wrapPdfText(org, font, 10, 200).slice(0, 3).forEach(function (line, i) {
+          page.drawText(line, { x: 365, y: 650 - (i * 12), size: 10, font: font, color: PDFLib.rgb(0, 0, 0) });
+        });
+      }
+      var sigRect = { x: 307.418, y: 341.258, width: 267.164, height: 25.964 };
+      if (p.provider_now) {
+        page.drawText("Pending provider signature. Provider Now disposition.", {
+          x: sigRect.x + 2, y: sigRect.y + 10, size: 8, font: font, color: PDFLib.rgb(0.15, 0.15, 0.15)
+        });
+      } else {
+        var image = await pdf.embedPng(dataUrlBytes(dd689Canvas.toDataURL("image/png")));
+        page.drawImage(image, { x: sigRect.x + 4, y: sigRect.y + 9, width: sigRect.width - 8, height: 15 });
+        var signerLine = "Electronically signed by " + $("dd689-medic-name").value.trim() + ", " +
+          $("dd689-medic-rank").value.trim() + ", " + ($("dd689-medic-role").value.trim() || "Medic") +
+          " | Encounter " + encounterId;
+        wrapPdfText(signerLine, font, 6, sigRect.width).forEach(function (line, i) {
+          page.drawText(line, { x: sigRect.x + 2, y: sigRect.y + 2 - (i * 6), size: 6, font: font, color: PDFLib.rgb(0.15, 0.15, 0.15) });
+        });
+      }
+
+      var bytes = await pdf.save();
+      var blob = new Blob([bytes], { type: "application/pdf" });
+      var file = new File([blob], "DD689-" + encounterId + ".pdf", { type: "application/pdf" });
+      state.dd689PdfFile = file;
       var url = URL.createObjectURL(blob);
       var link = $("dd689-download-link");
       link.href = url;
-      link.download = "DD689.pdf";
+      link.download = file.name;
       show($("dd689-download"));
       link.click();
     } catch (e) {
       addMessage("system", errorMessage(e, "generating the DD689"));
     } finally {
       btn.disabled = false;
+    }
+  });
+
+  $("dd689-share-btn").addEventListener("click", async function () {
+    var file = state.dd689PdfFile;
+    if (!file) return;
+    try {
+      if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+        await navigator.share({ files: [file], title: "DD689", text: "Sick call slip" });
+      } else {
+        addMessage("system", "Share sheet is not available here. Download the PDF and attach it from Downloads or Files.");
+      }
+    } catch (e) {
+      if (!e || e.name !== "AbortError") addMessage("system", errorMessage(e, "sharing the DD689"));
     }
   });
 
