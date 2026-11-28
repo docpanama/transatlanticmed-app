@@ -741,7 +741,7 @@
     $("dd689-remarks").value = p.remarks || "";
     $("dd689-treatment").value = p.treatment_instructions || "";
     $("dd689-quarters").value = p.quarters || "";
-    $("dd689-duty-limits").value = p.duty_limits || "";
+    $("dd689-profile").value = p.duty_limits && !/^(none|no profile|not given)$/i.test(p.duty_limits.trim()) ? "Given" : "Not given";
     $("dd689-return").value = p.return_precautions || "";
     if (p.provider_now) {
       hide($("dd689-signature-block"));
@@ -889,7 +889,7 @@
       if ($("dd689-remarks").value.trim()) remarksParts.push($("dd689-remarks").value.trim());
       if ($("dd689-treatment").value.trim()) remarksParts.push("Treatment: " + $("dd689-treatment").value.trim());
       if ($("dd689-quarters").value.trim()) remarksParts.push("Quarters: " + $("dd689-quarters").value.trim());
-      if ($("dd689-duty-limits").value.trim()) remarksParts.push("Duty limits: " + $("dd689-duty-limits").value.trim());
+      remarksParts.push("Profile: " + $("dd689-profile").value);
       if ($("dd689-return").value.trim()) remarksParts.push("Return if: " + $("dd689-return").value.trim());
       if ($("dd689-aem").value.trim()) remarksParts.push("AEM reviewer: " + $("dd689-aem").value.trim());
       remarksParts.push("Encounter ID: " + encounterId);
