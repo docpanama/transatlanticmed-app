@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is AI-TMC?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{font-family:"Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#2b2622;line-height:1.6;margin:0;padding:0 16px 48px;background:#faf8f5 url(../assets/bg-texture.jpg) no-repeat fixed center/cover}
+main{max-width:720px;margin:0 auto}
+h1{font-family:"Source Serif 4",Georgia,serif;font-size:1.6rem;line-height:1.25;margin:1.2em 0 .4em}
+h2{font-family:"Source Serif 4",Georgia,serif;font-size:1.2rem;margin:1.6em 0 .4em;border-bottom:1px solid #ddd;padding-bottom:.2em}
+p,li{font-size:1rem}
+ul{padding-left:1.4em}
+.lede{color:#555}
+.note{background:#f2f7f8;border-left:4px solid #0b5563;padding:.7em 1em;margin:1em 0}
+a{color:#0b5563}
+footer{margin-top:2.5em;border-top:1px solid #ddd;padding-top:1em;font-size:.9rem;color:#555}
+footer a{color:#0b5563}
+.disclaimer{font-size:.9rem;color:#555}
+</style>
+</head>
+<body>
+<main>
+<h1>AI-TMC: An ADTMC Sick Call Assistant</h1>
+<p class="lede">By Transatlantic Medical</p>
+
+<h2>Purpose</h2>
+<p>AI-TMC helps a medic work a sick call complaint through Algorithm-Directed Troop Medical Care. Describe the complaint, vital signs, and focused findings. AI-TMC routes the case to the ADTMC protocol, identifies red flags, states the disposition category, and lists the next questions, checks, and escalation triggers.</p>
+<p>AI-TMC is a screening support tool. It does not replace the supervising privileged provider, the supervising NCO, local SOP, or clinical judgment.</p>
+
+<h2>How it works</h2>
+<ul>
+<li>ADTMC is the controlling source for protocol routing, red flags, disposition, minor-care boundaries, medication checks, and escalation.</li>
+<li>Supplemental references may add focused screening detail only where ADTMC is silent or less specific.</li>
+<li>If a supplemental reference conflicts with ADTMC, AI-TMC follows ADTMC and flags the conflict for provider review.</li>
+<li>AI-TMC uses the ADTMC disposition categories: Provider Now, Advanced Enlisted Medic Now, Minor-Care Protocol, and Specialty Referral.</li>
+</ul>
+
+<h2>What to enter</h2>
+<p>Enter the chief complaint, onset and course, vital signs, pain score, relevant focused history and exam findings, allergies, current medications, last menstrual period when applicable, recent hospital discharge or chronic conditions when relevant, and whether this is a return visit for the same complaint.</p>
+<p>Do not enter patient-identifiable information.</p>
+
+<h2>Output</h2>
+<p>AI-TMC answers in a sick call format: protocol, disposition, questions and checks, red flags, minor-care actions if eligible, escalation triggers, documentation prompts, and source.</p>
+
+<div class="note">
+<p><strong>Escalation rule:</strong> any red flag or abnormal vital sign means Provider Now. When in doubt, escalate.</p>
+</div>
+
+<h2>Limits</h2>
+<ul>
+<li>AI-TMC does not diagnose beyond ADTMC screening language.</li>
+<li>AI-TMC does not authorize medications, laboratory orders, radiology orders, profiles, or dispositions outside ADTMC, local SOP, and supervising provider direction.</li>
+<li>AI-TMC depends on the information entered. Missing red flags, vital signs, or history can change the disposition.</li>
+<li>AI-TMC has no scenarios and produces no after-action report.</li>
+</ul>
+
+<p class="disclaimer">Educational use only. Not medical advice.</p>
+<p class="disclaimer">&copy; 2026 Transatlantic Medical. All rights reserved.</p>
+</main>
+<footer>
+<p><a href="ai-tmc-what-is.html">What is AI-TMC?</a> &middot;
+<a href="privacy-policy.html">Privacy Policy</a></p>
+<p>AI-TMC &mdash; Transatlantic Medical. Educational use only. Not medical advice.</p>
+</footer>
+<script data-goatcounter="https://transatlanticmed.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

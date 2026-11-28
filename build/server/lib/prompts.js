@@ -14,9 +14,10 @@ const config = require('./config');
 const PROMPT_FILES = {
   role1: 'role1_system_prompt.md',
   foxtwo: 'foxtwo_system_prompt.md',
+  aitmc: 'ai_tmc_system_prompt.md',
 };
 
-const prompts = { role1: null, foxtwo: null };
+const prompts = { role1: null, foxtwo: null, aitmc: null };
 const errors = {};
 
 function loadPrompts() {
@@ -51,11 +52,16 @@ function getPrompt(tool) {
 }
 
 function promptsOk() {
-  return Boolean(prompts.role1 && prompts.foxtwo);
+  return Boolean(prompts.role1 && prompts.foxtwo && prompts.aitmc);
 }
 
 function promptStatus() {
-  return { role1: Boolean(prompts.role1), foxtwo: Boolean(prompts.foxtwo), errors };
+  return {
+    role1: Boolean(prompts.role1),
+    foxtwo: Boolean(prompts.foxtwo),
+    aitmc: Boolean(prompts.aitmc),
+    errors,
+  };
 }
 
 module.exports = { loadPrompts, getPrompt, promptsOk, promptStatus };

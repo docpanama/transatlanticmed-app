@@ -20,6 +20,7 @@ const config = {
   openaiMaxOutputTokens: envInt('OPENAI_MAX_OUTPUT_TOKENS', 4096),
   role1VectorStoreId: process.env.ROLE1_VECTOR_STORE_ID || '',
   foxtwoVectorStoreId: process.env.FOXTWO_VECTOR_STORE_ID || '',
+  aiTmcVectorStoreId: process.env.AI_TMC_VECTOR_STORE_ID || '',
   aarServiceUrl: (process.env.AAR_SERVICE_URL || 'https://fox-two-aar.onrender.com').replace(/\/$/, ''),
   serverDir: path.join(__dirname, '..'),
   scenariosDir: path.join(__dirname, '..', 'scenarios'),

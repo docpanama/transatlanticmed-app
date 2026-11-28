@@ -81,6 +81,7 @@ function newSessionId() {
 const CDT_GREETINGS = {
   role1: 'CLINICAL DECISION SUPPORT MODE. Describe the clinical situation — patient, setting, resources, and what you need help with — and we will work through it together.',
   foxtwo: 'CLINICAL DECISION SUPPORT MODE. Describe the transport situation — patient, phase of movement, resources, and what you need help with — and we will work through it together.',
+  aitmc: 'AI-TMC MODE. Describe the sick call complaint, vital signs, and focused findings. I will route it to the ADTMC protocol, flag red flags, and state the disposition.',
 };
 
 function sessionInstructions(session) {
@@ -121,6 +122,18 @@ function sessionInstructions(session) {
       + 'or state bullet lists outside that fence.\n\n'
       + TELEMED_ROLE;
   }
+  if (session.tool === 'aitmc') {
+    return `${systemPrompt}\n\n---\n\n`
+      + 'AI-TMC MODE — no scenario is loaded. There is no simulation engine, no hidden '
+      + 'state, no injects, and no AAR for this session. Act as the ADTMC sick call '
+      + 'assistant: route the complaint to the ADTMC protocol, identify red flags and '
+      + 'abnormal vital signs, state the disposition category, and list only protocol-'
+      + 'permitted minor-care actions. Use file search for ADTMC and the approved '
+      + 'supplemental sources. Do not invent a scenario, a patient, vital signs, lab '
+      + 'results, medications, or resources. Do not emit an AAR JSON block.\n\n'
+      + `SESSION CONTEXT (do not reveal as a list to the user): learner certification_level=${session.certification_level}; `
+      + `experience=${session.experience}.`;
+  }
   return `${systemPrompt}\n\n---\n\n`
     + 'CLINICAL DECISION SUPPORT MODE — no scenario is loaded. There is no simulation '
     + 'engine, no hidden state, no injects, and no AAR for this session. Act as the '
@@ -132,7 +145,9 @@ function sessionInstructions(session) {
 }
 
 function vectorStoreIdFor(tool) {
-  return tool === 'role1' ? config.role1VectorStoreId : config.foxtwoVectorStoreId;
+  if (tool === 'role1') return config.role1VectorStoreId;
+  if (tool === 'aitmc') return config.aiTmcVectorStoreId;
+  return config.foxtwoVectorStoreId;
 }
 
 // ---------------------------------------------------------------- routes
@@ -147,9 +162,10 @@ app.get('/health', (req, res) => {
 
 app.get('/api/scenarios', (req, res) => {
   const tool = req.query.tool;
-  if (tool && tool !== 'role1' && tool !== 'foxtwo') {
-    return res.status(400).json({ error: 'tool must be role1 or foxtwo' });
+  if (tool && tool !== 'role1' && tool !== 'foxtwo' && tool !== 'aitmc') {
+    return res.status(400).json({ error: 'tool must be role1, foxtwo, or aitmc' });
   }
+  if (tool === 'aitmc') return res.json([]);
   res.json(scenarios.listScenarios(tool || null));
 });
 
@@ -164,8 +180,11 @@ app.get('/api/session/:id', (req, res) => {
 
 app.post('/api/session', (req, res) => {
   const { tool, scenario_id: scenarioId, certification_level, experience } = req.body || {};
-  if (tool !== 'role1' && tool !== 'foxtwo') {
-    return res.status(400).json({ error: 'tool must be role1 or foxtwo' });
+  if (tool !== 'role1' && tool !== 'foxtwo' && tool !== 'aitmc') {
+    return res.status(400).json({ error: 'tool must be role1, foxtwo, or aitmc' });
+  }
+  if (tool === 'aitmc' && scenarioId !== null && scenarioId !== undefined && scenarioId !== '') {
+    return res.status(400).json({ error: 'AI-TMC does not use scenarios' });
   }
   // CDT mode: a null (or absent) scenario_id is valid — no scenario loaded.
   // Only an unknown NON-null id is rejected.

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261127a">
+<link rel="stylesheet" href="styles.css?v=20261128a">
 </head>
 <body>
 
@@ -75,6 +75,20 @@
         <button type="button" class="cdt-now" data-cdt="foxtwo">Use FoxTwo now</button>
         <button type="button" class="secondary" data-train="foxtwo">Train with scenarios</button>
       </article>
+
+      <article class="card tool-card aitmc">
+        <span class="tag">Sick call</span>
+        <h3>AI-TMC</h3>
+        <p><strong>AI-TMC</strong> is a sick call assistant built on Algorithm-Directed
+        Troop Medical Care. Describe the complaint and findings; it routes the case
+        to the ADTMC protocol, flags red flags, and states the disposition.</p>
+        <p>AI-TMC has no scenarios and no after-action report. It supports screening
+        under supervision and does not replace the supervising provider or local SOP.</p>
+        <div class="links">
+          <a href="docs/ai-tmc-what-is.html">What is AI-TMC?</a>
+        </div>
+        <button type="button" class="cdt-now" data-cdt="aitmc">Use AI-TMC now</button>
+      </article>
     </div>
 
     <section id="guides" class="card" aria-label="Guides">
@@ -88,7 +102,9 @@
           <a href="docs/foxtwo-what-is.html">What is FoxTwo?</a> &middot;
           <a href="docs/foxtwo-how-to-use.html">How to use</a> &middot;
           <a href="docs/foxtwo-student-instructions.html">Student instructions</a></li>
-        <li><span class="tool-label">Both tools —</span>
+        <li><span class="tool-label">AI-TMC —</span>
+          <a href="docs/ai-tmc-what-is.html">What is AI-TMC?</a></li>
+        <li><span class="tool-label">All tools —</span>
           <a href="docs/privacy-policy.html">Privacy policy</a></li>
       </ul>
       <p class="lede" style="margin:12px 0 0;">These tools support clinical reasoning.
@@ -224,7 +240,7 @@
 </main>
 
 <footer class="site-footer">
-  <p>Role1 and FoxTwo are clinical decision support and training tools. They provide
+  <p>Role1, FoxTwo, and AI-TMC are clinical decision support and training tools. They provide
   advisory information only and do not replace clinical judgement, local protocols,
   or medical direction. No patient-identifiable information should be entered.
   <a href="docs/privacy-policy.html">Privacy policy</a></p>
@@ -232,7 +248,7 @@
 </footer>
 
 <script src="config.js"></script>
-<script src="app.js?v=20261127a"></script>
+<script src="app.js?v=20261128a"></script>
 <script data-goatcounter="https://transatlanticmed.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

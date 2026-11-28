@@ -165,7 +165,19 @@
   try { history.replaceState({ view: "picker", tool: null }, ""); } catch (e) { /* ignore */ }
 
   function toolName(tool) {
-    return tool === "foxtwo" ? "FoxTwo" : "Role1";
+    if (tool === "foxtwo") return "FoxTwo";
+    if (tool === "aitmc") return "AI-TMC";
+    return "Role1";
+  }
+  function guideHref(tool) {
+    if (tool === "foxtwo") return "docs/foxtwo-what-is.html";
+    if (tool === "aitmc") return "docs/ai-tmc-what-is.html";
+    return "docs/role1-what-is.html";
+  }
+  function guideText(tool) {
+    if (tool === "foxtwo") return "What is FoxTwo?";
+    if (tool === "aitmc") return "What is AI-TMC?";
+    return "What is Role1?";
   }
   function simName(tool) {
     return tool === "foxtwo" ? "CCT_EDGE" : "PFC_EDGE";
@@ -488,10 +500,8 @@
     cdtTranscript = stored.messages.slice();
     $("chat-title").textContent = toolName(tool) + " session";
     $("session-meta").textContent = "Clinical decision support — no scenario";
-    $("chat-guide-link").href = tool === "foxtwo"
-      ? "docs/foxtwo-what-is.html" : "docs/role1-what-is.html";
-    $("chat-guide-link").textContent = tool === "foxtwo"
-      ? "What is FoxTwo?" : "What is Role1?";
+    $("chat-guide-link").href = guideHref(tool);
+    $("chat-guide-link").textContent = guideText(tool);
     $("messages").innerHTML = "";
     hide($("aar-panel"));
     hide($("aar-complete"));
@@ -522,10 +532,8 @@
     $("session-meta").textContent = state.selectedScenarioId === null
       ? "Clinical decision support — no scenario"
       : "Scenario: " + (scenario ? scenario.title : state.selectedScenarioId);
-    $("chat-guide-link").href = state.tool === "foxtwo"
-      ? "docs/foxtwo-what-is.html" : "docs/role1-what-is.html";
-    $("chat-guide-link").textContent = state.tool === "foxtwo"
-      ? "What is FoxTwo?" : "What is Role1?";
+    $("chat-guide-link").href = guideHref(state.tool);
+    $("chat-guide-link").textContent = guideText(state.tool);
     $("messages").innerHTML = "";
     hide($("aar-panel"));
     hide($("aar-complete"));
@@ -546,7 +554,7 @@
       // be a <strong> element (messages are textContent-only, no HTML).
       // If the proxy text ever changes shape, this falls back to the
       // plain greeting.
-      var cdtLead = "CLINICAL DECISION SUPPORT MODE.";
+      var cdtLead = state.tool === "aitmc" ? "AI-TMC MODE." : "CLINICAL DECISION SUPPORT MODE.";
       if (state.selectedScenarioId === null && sessionData.greeting.indexOf(cdtLead + " ") === 0) {
         addMessage("model", sessionData.greeting.slice(cdtLead.length + 1), toolName(state.tool), cdtLead);
       } else {
@@ -786,8 +794,10 @@
   // training screen (scenario picker). ----
   try {
     var deepTool = new URLSearchParams(window.location.search).get("tool");
-    if (deepTool === "role1" || deepTool === "foxtwo") {
-      var deepBtn = document.querySelector('[data-train="' + deepTool + '"]');
+    if (deepTool === "role1" || deepTool === "foxtwo" || deepTool === "aitmc") {
+      var deepBtn = deepTool === "aitmc"
+        ? document.querySelector('[data-cdt="aitmc"]')
+        : document.querySelector('[data-train="' + deepTool + '"]');
       if (deepBtn) deepBtn.click();
     }
   } catch (e) { /* ignore malformed URLs */ }
