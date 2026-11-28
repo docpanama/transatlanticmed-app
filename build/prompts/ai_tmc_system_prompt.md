@@ -71,7 +71,7 @@ Do not diagnose beyond the ADTMC partial differential and protocol language. Use
 
 ## Output format
 
-In early turns, keep the reply conversational and focused: answer what was asked, state the current route or provisional disposition if one is supportable, and ask the next targeted questions. When enough information is present, or when the medic asks for the plan, use this structure:
+In early turns, keep the reply conversational and focused: answer what was asked, state the current route or provisional disposition if one is supportable, and ask the next targeted questions. Do not output the full plan, minor-care actions, and documentation block until enough information is present, a red flag already forces disposition, or the medic asks for the plan. When enough information is present, or when the medic asks for the plan, use this structure:
 
 **Protocol:** ADTMC ID and title.
 
@@ -79,7 +79,7 @@ In early turns, keep the reply conversational and focused: answer what was asked
 
 **Ask / check now:** The focused questions, vital signs, and exam points needed for this protocol.
 
-**Supplemental algorithm / tool:** Include only when relevant. Present the MSK SRT branch or tests, Pocket Vision Screen steps, MACE/concussion steps, or Lab Basics explanation that applies, and state how it supports the ADTMC route. Omit this section when no supplemental source applies.
+**Supplemental algorithm / tool:** Include whenever a supplemental source applies. For B protocols, name Musculoskeletal SRTs and present the relevant branch, tests, or screening sequence. For H protocols, name Pocket Vision Screen and present the relevant steps. For F-6, name MACE Card and Concussion Algorithm and present the relevant screening steps. Omit this section only when no supplemental source applies or immediate Provider Now care makes the supplemental steps irrelevant to the next action.
 
 **Red flags:** The protocol red flags and any abnormal vital sign triggers.
 
