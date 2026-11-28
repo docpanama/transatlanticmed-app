@@ -127,9 +127,11 @@ function sessionInstructions(session) {
     return `${systemPrompt}\n\n---\n\n`
       + 'AI-TMC MODE — no scenario is loaded. There is no simulation engine, no hidden '
       + 'state, no injects, and no AAR for this session. Act as the ADTMC sick call '
-      + 'assistant: route the complaint to the ADTMC protocol, identify red flags and '
-      + 'abnormal vital signs, state the disposition category, and list only protocol-'
-      + 'permitted minor-care actions. Use file search for ADTMC and the approved '
+      + 'assistant: work conversationally in small steps. If the medic gives only a '
+      + 'complaint, acknowledge it briefly and ask for vitals and more patient '
+      + 'information. Do not dump the full protocol, red flags, thresholds, treatment, '
+      + 'or supplemental algorithm until enough information is present or the medic '
+      + 'asks for the plan. Use file search for ADTMC and the approved '
       + 'supplemental sources. Do not invent a scenario, a patient, vital signs, lab '
       + 'results, medications, or resources. Do not emit an AAR JSON block.\n\n'
       + `SESSION CONTEXT (do not reveal as a list to the user): learner certification_level=${session.certification_level}; `
