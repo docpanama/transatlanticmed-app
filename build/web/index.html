@@ -217,6 +217,23 @@
         <p><a id="aar-download-link" href="#" target="_blank" rel="noopener">Download your after-action report (.docx)</a></p>
       </div>
 
+      <!-- Vitals: shown only for AI-TMC when the proxy returns vitals_request=true. -->
+      <div id="vitals-panel" class="aar-panel hidden">
+        <h3>Vitals</h3>
+        <p class="approval-message">Enter as many fields as you can. Blank fields are fine.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px">
+          <label>Temp <input id="vitals-temp" type="text" inputmode="decimal" placeholder="98.6 F" autocomplete="off"></label>
+          <label>HR <input id="vitals-hr" type="text" inputmode="numeric" placeholder="72" autocomplete="off"></label>
+          <label>RR <input id="vitals-rr" type="text" inputmode="numeric" placeholder="16" autocomplete="off"></label>
+          <label>BP <input id="vitals-bp" type="text" inputmode="text" placeholder="120/80" autocomplete="off"></label>
+          <label>SpO2 <input id="vitals-spo2" type="text" inputmode="decimal" placeholder="99%" autocomplete="off"></label>
+          <label>Pain (0-10) <input id="vitals-pain" type="text" inputmode="numeric" placeholder="3" autocomplete="off"></label>
+          <label>Ht <input id="vitals-ht" type="text" inputmode="text" placeholder="70 in" autocomplete="off"></label>
+          <label>Wt <input id="vitals-wt" type="text" inputmode="decimal" placeholder="180 lb" autocomplete="off"></label>
+        </div>
+        <button type="button" id="vitals-send-btn">Send vitals</button>
+      </div>
+
       <!-- DD689: shown only for AI-TMC when the proxy returns a ready slip payload. -->
       <div id="dd689-panel" class="aar-panel hidden">
         <h3>DD689 ready</h3>
@@ -294,7 +311,7 @@
 </footer>
 
 <script src="config.js"></script>
-<script src="app.js?v=20261128b"></script>
+<script src="app.js?v=20261128c"></script>
 <script data-goatcounter="https://transatlanticmed.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

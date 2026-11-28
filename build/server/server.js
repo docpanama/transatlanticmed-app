@@ -26,6 +26,7 @@ const { evaluateAarGate, AAR_GATE_CONTINUE_MESSAGE } = require('./lib/aar-gate')
 const { stripStateBlock } = require('./lib/stateblock');
 const { TELEMED_ROLE } = require('./lib/telemed');
 const { parseDd689Block, stripDd689Block, generateDd689 } = require('./lib/dd689');
+const { parseVitalsBlock, stripVitalsBlock } = require('./lib/vitals');
 
 const app = express();
 
@@ -309,11 +310,14 @@ app.post('/api/chat', async (req, res) => {
   // block does not exist in clinical decision support.
   let displayReply = session.scenario ? stripStateBlock(reply) : reply;
   let dd689 = null;
+  let vitalsRequest = false;
   if (session.tool === 'aitmc') {
+    vitalsRequest = parseVitalsBlock(displayReply);
+    if (vitalsRequest) displayReply = stripVitalsBlock(displayReply);
     dd689 = parseDd689Block(displayReply);
     if (dd689) displayReply = stripDd689Block(displayReply);
   }
-  res.json({ reply: displayReply, aar_pending: aarPending, dd689 });
+  res.json({ reply: displayReply, aar_pending: aarPending, dd689, vitals_request: vitalsRequest });
 });
 
 app.post('/api/dd689/generate', async (req, res) => {

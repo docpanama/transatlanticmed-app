@@ -506,6 +506,7 @@
     $("messages").innerHTML = "";
     hide($("aar-panel"));
     hide($("aar-complete"));
+    hide($("vitals-panel"));
     clearError($("chat-error"));
     hide($("end-scenario-btn"));
     restoringCdt = true;
@@ -538,6 +539,7 @@
     $("messages").innerHTML = "";
     hide($("aar-panel"));
     hide($("aar-complete"));
+    hide($("vitals-panel"));
     clearError($("chat-error"));
     // No scenario in clinical decision support mode, so there is nothing
     // to end — the End scenario button only belongs on scenario sessions.
@@ -614,6 +616,7 @@
     input.value = "";
     clearError($("chat-error"));
     addMessage("user", text, "You");
+    hideVitalsPanel();
     show($("typing"));
     $("send-btn").disabled = true;
     var sendSessionId = state.sessionId;
@@ -635,7 +638,11 @@
       if (data && data.aar_pending === true) {
         showAarPanel();
       }
+      if (data && data.vitals_request === true) {
+        showVitalsPanel();
+      }
       if (data && data.dd689) {
+        hideVitalsPanel();
         showDd689(data.dd689);
       }
     } catch (e) {
@@ -649,6 +656,44 @@
     } finally {
       if (!state.sessionEnded && !state.aarDone) $("send-btn").disabled = false;
     }
+  });
+
+  // ---- Vitals ----
+  var vitalsFields = [
+    ["Temp", "vitals-temp"],
+    ["HR", "vitals-hr"],
+    ["RR", "vitals-rr"],
+    ["BP", "vitals-bp"],
+    ["SpO2", "vitals-spo2"],
+    ["Pain", "vitals-pain"],
+    ["Ht", "vitals-ht"],
+    ["Wt", "vitals-wt"]
+  ];
+
+  function showVitalsPanel() {
+    vitalsFields.forEach(function (field) { $(field[1]).value = ""; });
+    show($("vitals-panel"));
+    $("vitals-panel").scrollIntoView({ block: "nearest" });
+  }
+
+  function hideVitalsPanel() {
+    hide($("vitals-panel"));
+  }
+
+  function vitalsMessage() {
+    var entered = [];
+    vitalsFields.forEach(function (field) {
+      var value = $(field[1]).value.trim();
+      if (value) entered.push(field[0] + ": " + value);
+    });
+    if (!entered.length) return "I do not have vitals yet.";
+    return "Vitals: " + entered.join(", ") + ". Blank fields were not entered.";
+  }
+
+  $("vitals-send-btn").addEventListener("click", function () {
+    $("chat-input").value = vitalsMessage();
+    hideVitalsPanel();
+    $("chat-form").requestSubmit();
   });
 
   // ---- DD689 ----
