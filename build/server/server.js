@@ -25,6 +25,7 @@ const {
 const { evaluateAarGate, AAR_GATE_CONTINUE_MESSAGE } = require('./lib/aar-gate');
 const { stripStateBlock } = require('./lib/stateblock');
 const { TELEMED_ROLE } = require('./lib/telemed');
+const { parseDd689Block, stripDd689Block, generateDd689 } = require('./lib/dd689');
 
 const app = express();
 
@@ -55,7 +56,7 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use(express.json({ limit: '1mb' }));
+app.use(express.json({ limit: '2mb' }));
 
 // ---------------------------------------------------------------- startup
 prompts.loadPrompts();
@@ -304,8 +305,24 @@ app.post('/api/chat', async (req, res) => {
   // learner. History keeps the full reply (stored above) so the sim
   // retains its own state record across turns. Sim mode only — the
   // block does not exist in clinical decision support.
-  const displayReply = session.scenario ? stripStateBlock(reply) : reply;
-  res.json({ reply: displayReply, aar_pending: aarPending });
+  let displayReply = session.scenario ? stripStateBlock(reply) : reply;
+  let dd689 = null;
+  if (session.tool === 'aitmc') {
+    dd689 = parseDd689Block(displayReply);
+    if (dd689) displayReply = stripDd689Block(displayReply);
+  }
+  res.json({ reply: displayReply, aar_pending: aarPending, dd689 });
+});
+
+app.post('/api/dd689/generate', async (req, res) => {
+  try {
+    const { bytes, slipId } = await generateDd689(req.body || {});
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="DD689-${slipId}.pdf"`);
+    res.send(bytes);
+  } catch (err) {
+    res.status(400).json({ error: err.message || 'Could not generate DD689.' });
+  }
 });
 
 app.post('/api/aar', async (req, res) => {

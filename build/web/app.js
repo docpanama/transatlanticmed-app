@@ -33,7 +33,8 @@
     sessionId: null,
     sessionEnded: false,
     aarPending: false,
-    aarDone: false
+    aarDone: false,
+    dd689Payload: null
   };
 
   // ---- DOM helpers ----
@@ -634,6 +635,9 @@
       if (data && data.aar_pending === true) {
         showAarPanel();
       }
+      if (data && data.dd689) {
+        showDd689(data.dd689);
+      }
     } catch (e) {
       hide($("typing"));
       var msg = errorMessage(e, "sending your message");
@@ -644,6 +648,139 @@
       }
     } finally {
       if (!state.sessionEnded && !state.aarDone) $("send-btn").disabled = false;
+    }
+  });
+
+  // ---- DD689 ----
+  function showDd689(payload) {
+    state.dd689Payload = payload;
+    $("dd689-summary").textContent = payload.provider_now
+      ? "Provider Now. A DD689 draft can be prepared for provider signature."
+      : "Plan and disposition are ready. Review and sign the DD689.";
+    $("dd689-open-btn").textContent = payload.provider_now ? "Prepare provider draft" : "Generate DD689";
+    show($("dd689-panel"));
+    $("dd689-panel").scrollIntoView({ block: "nearest" });
+  }
+
+  function populateDd689Form() {
+    var p = state.dd689Payload || {};
+    var now = new Date();
+    var ymd = now.getFullYear() + String(now.getMonth() + 1).padStart(2, "0") + String(now.getDate()).padStart(2, "0");
+    $("dd689-date").value = ymd;
+    $("dd689-condition-type").value = p.condition_type === "injury" ? "injury" : "illness";
+    $("dd689-condition").value = p.medical_condition || "";
+    $("dd689-disposition").value = p.dd689_disposition || "DUTY";
+    $("dd689-other").value = p.other_disposition || "";
+    $("dd689-remarks").value = p.remarks || "";
+    $("dd689-treatment").value = p.treatment_instructions || "";
+    $("dd689-quarters").value = p.quarters || "";
+    $("dd689-duty-limits").value = p.duty_limits || "";
+    $("dd689-return").value = p.return_precautions || "";
+    if (p.provider_now) {
+      hide($("dd689-signature-block"));
+      show($("dd689-provider-note"));
+      $("dd689-generate-btn").textContent = "Create provider draft PDF";
+    } else {
+      show($("dd689-signature-block"));
+      hide($("dd689-provider-note"));
+      $("dd689-generate-btn").textContent = "Sign and create PDF";
+    }
+  }
+
+  $("dd689-open-btn").addEventListener("click", function () {
+    populateDd689Form();
+    show($("dd689-form-panel"));
+    $("dd689-form-panel").scrollIntoView({ block: "nearest" });
+  });
+
+  var dd689Canvas = $("dd689-signature");
+  var dd689Ctx = dd689Canvas.getContext("2d");
+  var dd689Drawing = false;
+  var dd689HasSignature = false;
+  dd689Ctx.lineWidth = 3;
+  dd689Ctx.lineCap = "round";
+  function dd689Point(evt) {
+    var r = dd689Canvas.getBoundingClientRect();
+    return {
+      x: (evt.clientX - r.left) * (dd689Canvas.width / r.width),
+      y: (evt.clientY - r.top) * (dd689Canvas.height / r.height)
+    };
+  }
+  dd689Canvas.addEventListener("pointerdown", function (evt) {
+    dd689Drawing = true;
+    dd689HasSignature = true;
+    var pt = dd689Point(evt);
+    dd689Ctx.beginPath();
+    dd689Ctx.moveTo(pt.x, pt.y);
+  });
+  dd689Canvas.addEventListener("pointermove", function (evt) {
+    if (!dd689Drawing) return;
+    var pt = dd689Point(evt);
+    dd689Ctx.lineTo(pt.x, pt.y);
+    dd689Ctx.stroke();
+  });
+  dd689Canvas.addEventListener("pointerup", function () { dd689Drawing = false; });
+  dd689Canvas.addEventListener("pointerleave", function () { dd689Drawing = false; });
+  $("dd689-clear-signature").addEventListener("click", function () {
+    dd689Ctx.clearRect(0, 0, dd689Canvas.width, dd689Canvas.height);
+    dd689HasSignature = false;
+  });
+
+  $("dd689-generate-btn").addEventListener("click", async function () {
+    var p = state.dd689Payload || {};
+    var btn = $("dd689-generate-btn");
+    btn.disabled = true;
+    try {
+      var body = {
+        slip: Object.assign({}, p, {
+          dd689_disposition: $("dd689-disposition").value,
+          other_disposition: $("dd689-other").value,
+          condition_type: $("dd689-condition-type").value,
+          medical_condition: $("dd689-condition").value,
+          remarks: $("dd689-remarks").value,
+          treatment_instructions: $("dd689-treatment").value,
+          quarters: $("dd689-quarters").value,
+          duty_limits: $("dd689-duty-limits").value,
+          return_precautions: $("dd689-return").value
+        }),
+        patient: {
+          name: $("dd689-patient-name").value,
+          dod_id: $("dd689-dod-id").value,
+          grade: $("dd689-grade").value,
+          organization: $("dd689-organization").value,
+          date: $("dd689-date").value,
+          line_of_duty: $("dd689-line-duty").value
+        },
+        medic: {
+          name: $("dd689-medic-name").value,
+          rank: $("dd689-medic-rank").value,
+          role: $("dd689-medic-role").value,
+          aem_reviewer: $("dd689-aem").value,
+          attested: $("dd689-attest").checked,
+          signature_data_url: dd689HasSignature ? dd689Canvas.toDataURL("image/png") : "",
+          signed_at: new Date().toISOString()
+        }
+      };
+      var res = await fetch(PROXY_URL + "/api/dd689/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) {
+        var err = await res.json().catch(function () { return {}; });
+        throw new Error(err.error || "Could not generate DD689.");
+      }
+      var blob = await res.blob();
+      var url = URL.createObjectURL(blob);
+      var link = $("dd689-download-link");
+      link.href = url;
+      link.download = "DD689.pdf";
+      show($("dd689-download"));
+      link.click();
+    } catch (e) {
+      addMessage("system", errorMessage(e, "generating the DD689"));
+    } finally {
+      btn.disabled = false;
     }
   });
 

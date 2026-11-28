@@ -217,6 +217,52 @@
         <p><a id="aar-download-link" href="#" target="_blank" rel="noopener">Download your after-action report (.docx)</a></p>
       </div>
 
+      <!-- DD689: shown only for AI-TMC when the proxy returns a ready slip payload. -->
+      <div id="dd689-panel" class="aar-panel hidden">
+        <h3>DD689 ready</h3>
+        <p id="dd689-summary"></p>
+        <button type="button" id="dd689-open-btn">Generate DD689</button>
+      </div>
+
+      <div id="dd689-form-panel" class="aar-panel hidden">
+        <h3>Review DD689</h3>
+        <p class="approval-message">Admin details on this screen are used only to generate the PDF. They are not sent to the model.</p>
+        <label>Patient name <input id="dd689-patient-name" type="text" autocomplete="off"></label>
+        <label>DoD ID <input id="dd689-dod-id" type="text" autocomplete="off"></label>
+        <label>Grade / rank <input id="dd689-grade" type="text" autocomplete="off"></label>
+        <label>Organization and station <input id="dd689-organization" type="text" autocomplete="off"></label>
+        <label>Date (YYYYMMDD) <input id="dd689-date" type="text" autocomplete="off"></label>
+        <label>Condition type
+          <select id="dd689-condition-type"><option value="illness">Illness</option><option value="injury">Injury</option></select>
+        </label>
+        <label>Medical condition <input id="dd689-condition" type="text"></label>
+        <label>Disposition
+          <select id="dd689-disposition"><option>DUTY</option><option>QUARTERS</option><option>SICK BAY</option><option>HOSPITAL</option><option>OTHER</option></select>
+        </label>
+        <label>Other disposition <input id="dd689-other" type="text"></label>
+        <label>Remarks <textarea id="dd689-remarks" rows="3"></textarea></label>
+        <label>Treatment instructions <textarea id="dd689-treatment" rows="3"></textarea></label>
+        <label>Quarters <input id="dd689-quarters" type="text"></label>
+        <label>Duty limits <textarea id="dd689-duty-limits" rows="2"></textarea></label>
+        <label>Return precautions <textarea id="dd689-return" rows="2"></textarea></label>
+        <label>Line of duty
+          <select id="dd689-line-duty"><option value="">Leave blank</option><option value="yes">Yes</option><option value="no">No (EPTS)</option></select>
+        </label>
+        <div id="dd689-signature-block">
+          <label>Medic name <input id="dd689-medic-name" type="text" autocomplete="off"></label>
+          <label>Medic rank <input id="dd689-medic-rank" type="text" autocomplete="off"></label>
+          <label>Role <input id="dd689-medic-role" type="text" value="Medic"></label>
+          <label>AEM reviewer, if applicable <input id="dd689-aem" type="text" autocomplete="off"></label>
+          <p>Sign with finger or mouse:</p>
+          <canvas id="dd689-signature" width="640" height="160" style="width:100%;height:120px;border:1px solid #999;background:#fff;touch-action:none"></canvas>
+          <button type="button" class="secondary" id="dd689-clear-signature">Clear signature</button>
+          <label><input id="dd689-attest" type="checkbox"> I screened this Soldier and approve this sick slip.</label>
+        </div>
+        <p id="dd689-provider-note" class="approval-message hidden">Provider Now: this generates a draft marked pending provider signature.</p>
+        <button type="button" id="dd689-generate-btn">Create PDF</button>
+        <p id="dd689-download" class="hidden"><a id="dd689-download-link" href="#" download>Download DD689 PDF</a></p>
+      </div>
+
       <div id="chat-error" class="status error hidden" role="alert"></div>
 
       <p class="chat-disclaimer">Educational use only — not medical advice, and not a substitute for medical direction.</p>
@@ -248,7 +294,7 @@
 </footer>
 
 <script src="config.js"></script>
-<script src="app.js?v=20261128a"></script>
+<script src="app.js?v=20261128b"></script>
 <script data-goatcounter="https://transatlanticmed.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
