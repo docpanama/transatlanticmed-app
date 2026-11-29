@@ -871,7 +871,6 @@
       var encounterId = state.dd689EncounterId || makeEncounterId();
       state.dd689EncounterId = encounterId;
       $("dd689-encounter-id").value = encounterId;
-      if (!$("dd689-line-duty").value) throw new Error("In line of duty must be Yes or No.");
       if (!p.provider_now) {
         if (!$("dd689-medic-name").value.trim() || !$("dd689-medic-rank").value.trim()) {
           throw new Error("Medic name and rank are required to sign.");
@@ -880,7 +879,7 @@
         if (!dd689HasSignature) throw new Error("Signature is required to sign.");
       }
 
-      var templateRes = await fetch("assets/dd689.pdf?v=20261128l");
+      var templateRes = await fetch("assets/dd689.pdf?v=20261128m");
       if (!templateRes.ok) throw new Error("DD689 template did not load.");
       var pdf = await PDFLib.PDFDocument.load(await templateRes.arrayBuffer(), { ignoreEncryption: true });
       var form = pdf.getForm();
