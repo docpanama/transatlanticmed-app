@@ -150,8 +150,8 @@ p.lede { color: var(--muted); margin: 0 0 16px; }
   grid-template-columns: 1fr;
   gap: 16px;
 }
-@media (min-width: 640px) {
-  .tool-grid { grid-template-columns: 1fr 1fr; }
+@media (min-width: 760px) {
+  .tool-grid { grid-template-columns: repeat(3, 1fr); }
 }
 .tool-card { display: flex; flex-direction: column; }
 .tool-card h3 { font-size: 1.6rem; }
