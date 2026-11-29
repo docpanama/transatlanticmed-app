@@ -151,7 +151,12 @@ p.lede { color: var(--muted); margin: 0 0 16px; }
   gap: 16px;
 }
 @media (min-width: 760px) {
-  .tool-grid { grid-template-columns: repeat(3, 1fr); }
+  .tool-grid {
+    grid-template-columns: repeat(3, 1fr);
+    width: min(1290px, calc(100vw - 32px));
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
 }
 .tool-card { display: flex; flex-direction: column; }
 .tool-card h3 { font-size: 2.15rem; line-height: 1.05; margin: 2px 0 12px; }
