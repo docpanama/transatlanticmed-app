@@ -127,7 +127,9 @@ function sessionInstructions(session) {
   if (session.tool === 'aitmc') {
     return `${systemPrompt}\n\n---\n\n`
       + 'AI-TMC MODE — no scenario is loaded. There is no simulation engine, no hidden '
-      + 'state, no injects, and no AAR for this session. Act as the ADTMC sick call '
+      + 'state, no injects, and no AAR for this session. Scenario-training pacing does '
+      + 'not apply: do not withhold relevant checks or supplemental algorithms as '
+      + '"too early." Act as the ADTMC sick call '
       + 'assistant: work conversationally in small steps. If the medic gives only a '
       + 'complaint, acknowledge it briefly and ask for vitals and more patient '
       + 'information. Do not dump the full protocol, red flags, thresholds, or treatment '
