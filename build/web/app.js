@@ -755,7 +755,8 @@
     $("dd689-disposition").value = p.dd689_disposition || "DUTY";
     $("dd689-other").value = p.other_disposition || "";
     $("dd689-remarks").value = p.remarks || "";
-    if (state.dd689Standalone) hide($("dd689-remarks-label")); else show($("dd689-remarks-label"));
+    show($("dd689-remarks-label"));
+    if (state.dd689Standalone) hide($("dd689-encounter-label")); else show($("dd689-encounter-label"));
     $("dd689-treatment").value = p.treatment_instructions || "";
     $("dd689-quarters").value = p.quarters || "";
     $("dd689-profile").value = p.duty_limits && !/^(none|no profile|not given)$/i.test(p.duty_limits.trim()) ? "Given" : "Not given";
@@ -781,7 +782,7 @@
   $("dd689-standalone-open-btn").addEventListener("click", function () {
     state.dd689Standalone = true;
     state.dd689Payload = {};
-    state.dd689EncounterId = makeEncounterId();
+    state.dd689EncounterId = null;
     state.dd689PdfFile = null;
     populateDd689Form();
     show($("dd689-form-panel"));
@@ -890,8 +891,8 @@
     btn.disabled = true;
     try {
       if (!window.PDFLib) throw new Error("PDF tools did not load. Reload the page and try again.");
-      var encounterId = state.dd689EncounterId || makeEncounterId();
-      state.dd689EncounterId = encounterId;
+      var encounterId = state.dd689Standalone ? "" : (state.dd689EncounterId || makeEncounterId());
+      state.dd689EncounterId = encounterId || null;
       $("dd689-encounter-id").value = encounterId;
       if (!p.provider_now) {
         if (!$("dd689-medic-name").value.trim() || !$("dd689-medic-rank").value.trim()) {
@@ -908,15 +909,16 @@
       var font = await pdf.embedFont(PDFLib.StandardFonts.Helvetica);
       var disposition = $("dd689-disposition").value;
       var remarksParts = [];
+      if ($("dd689-remarks").value.trim()) remarksParts.push($("dd689-remarks").value.trim());
       if ($("dd689-treatment").value.trim()) remarksParts.push("Treatment: " + $("dd689-treatment").value.trim());
       if ($("dd689-quarters").value.trim()) remarksParts.push("Quarters: " + $("dd689-quarters").value.trim());
       remarksParts.push("Profile: " + $("dd689-profile").value);
       if ($("dd689-return").value.trim()) remarksParts.push("Return if: " + $("dd689-return").value.trim());
-      remarksParts.push("Encounter ID: " + encounterId);
+      if (!state.dd689Standalone) remarksParts.push("Encounter ID: " + encounterId);
 
       setPdfText(form, dd689Fields.condition, $("dd689-condition").value);
       setPdfText(form, dd689Fields.date, $("dd689-date").value);
-      setPdfText(form, dd689Fields.patientName, "Encounter " + encounterId);
+      setPdfText(form, dd689Fields.patientName, state.dd689Standalone ? "" : "Encounter " + encounterId);
       setPdfText(form, dd689Fields.dodId, "");
       setPdfText(form, dd689Fields.grade, "");
       setPdfText(form, dd689Fields.organization, "");
@@ -959,7 +961,7 @@
         page.drawImage(image, { x: sigRect.x + 4, y: sigRect.y + 9, width: sigRect.width - 8, height: 15 });
         var signerLine = "Electronically signed by " + $("dd689-medic-name").value.trim() + ", " +
           $("dd689-medic-rank").value.trim() + ", " + ($("dd689-medic-role").value.trim() || "Medic") +
-          " | Encounter " + encounterId;
+          (state.dd689Standalone ? "" : " | Encounter " + encounterId);
         wrapPdfText(signerLine, font, 6, sigRect.width).forEach(function (line, i) {
           page.drawText(line, { x: sigRect.x + 2, y: sigRect.y + 2 - (i * 6), size: 6, font: font, color: PDFLib.rgb(0.15, 0.15, 0.15) });
         });
@@ -967,7 +969,7 @@
 
       var bytes = await pdf.save();
       var blob = new Blob([bytes], { type: "application/pdf" });
-      var file = new File([blob], "DD689-" + encounterId + ".pdf", { type: "application/pdf" });
+      var file = new File([blob], state.dd689Standalone ? "DD689.pdf" : "DD689-" + encounterId + ".pdf", { type: "application/pdf" });
       state.dd689PdfFile = file;
       var url = URL.createObjectURL(blob);
       var link = $("dd689-download-link");
