@@ -89,7 +89,7 @@ p.lede { color: var(--muted); margin: 0 0 16px; }
 .hero-logo { max-width: 320px; width: 92%; height: auto; }
 .trust-strip { font-family: "Source Serif 4", Georgia, "Times New Roman", serif; text-align: center; color: var(--muted); font-size: 1rem; margin: 2px 0 20px; }
 .choose-heading { text-align: center; font-size: 1.8rem; margin: 8px 0 16px; }
-.tool-logo { max-height: 150px; width: auto; max-width: 100%; margin: 4px auto 8px; }
+.tool-logo { max-height: 150px; width: auto; max-width: 100%; margin: 4px auto 30px; }
 
 /* ---- About page ---- */
 .about-layout { display: flex; gap: 24px; align-items: flex-start; }
