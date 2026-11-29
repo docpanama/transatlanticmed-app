@@ -493,6 +493,13 @@
     return true;
   }
 
+  function clearVitalsInputs() {
+    ["vitals-temp", "vitals-hr", "vitals-rr", "vitals-bp", "vitals-spo2", "vitals-pain", "vitals-ht", "vitals-wt"].forEach(function (id) {
+      var el = $(id);
+      if (el) el.value = "";
+    });
+  }
+
   function openStoredCdtTranscript(tool, stored, expired) {
     state.tool = tool;
     state.selectedScenarioId = null;
@@ -509,6 +516,7 @@
     hide($("aar-panel"));
     hide($("aar-complete"));
     hide($("vitals-panel"));
+    clearVitalsInputs();
     clearError($("chat-error"));
     hide($("end-scenario-btn"));
     restoringCdt = true;
@@ -542,6 +550,7 @@
     hide($("aar-panel"));
     hide($("aar-complete"));
     hide($("vitals-panel"));
+    clearVitalsInputs();
     hide($("dd689-panel"));
     hide($("dd689-form-panel"));
     state.dd689Payload = null;
@@ -871,7 +880,7 @@
         if (!dd689HasSignature) throw new Error("Signature is required to sign.");
       }
 
-      var templateRes = await fetch("assets/dd689.pdf?v=20261128k");
+      var templateRes = await fetch("assets/dd689.pdf?v=20261128l");
       if (!templateRes.ok) throw new Error("DD689 template did not load.");
       var pdf = await PDFLib.PDFDocument.load(await templateRes.arrayBuffer(), { ignoreEncryption: true });
       var form = pdf.getForm();
