@@ -510,7 +510,7 @@
     state.aarDone = false;
     cdtTranscript = stored.messages.slice();
     $("chat-title").textContent = toolName(tool) + " session";
-    $("session-meta").textContent = "Clinical decision support — no scenario";
+    $("session-meta").textContent = tool === "aitmc" ? "" : "Clinical decision support — no scenario";
     $("chat-guide-link").href = guideHref(tool);
     $("chat-guide-link").textContent = guideText(tool);
     $("messages").innerHTML = "";
@@ -523,14 +523,18 @@
     updateDd689StandaloneVisibility();
     restoringCdt = true;
     stored.messages.forEach(function (m) {
-      addMessage(m.role, m.text, m.who, m.lead || undefined);
+      var lead = (tool === "aitmc" && m.lead === "AI-TMC MODE.") ? "AI-TMC MODE WITH DD689 GENERATOR." : (m.lead || undefined);
+      addMessage(m.role, m.text, m.who, lead);
     });
     restoringCdt = false;
     if (expired) {
-      addMessage("system", "This conversation's session ended (the service restarted). " +
-        "Your messages above are kept for reference. Use “New session” to start a fresh conversation.");
+      addMessage("system", "Session ended. Tap New session.");
+      hide($("chat-form"));
+      hide($("chat-disclaimer"));
       setChatEnabled(false);
     } else {
+      show($("chat-form"));
+      show($("chat-disclaimer"));
       setChatEnabled(true);
     }
     goToView("chat");
@@ -544,7 +548,7 @@
     $("chat-title").textContent = toolName(state.tool) + " session";
     var scenario = state.scenarios.find(function (s) { return String(s.id) === String(state.selectedScenarioId); });
     $("session-meta").textContent = state.selectedScenarioId === null
-      ? "Clinical decision support — no scenario"
+      ? (state.tool === "aitmc" ? "" : "Clinical decision support — no scenario")
       : "Scenario: " + (scenario ? scenario.title : state.selectedScenarioId);
     $("chat-guide-link").href = guideHref(state.tool);
     $("chat-guide-link").textContent = guideText(state.tool);
@@ -565,6 +569,8 @@
     // to end — the End scenario button only belongs on scenario sessions.
     if (state.selectedScenarioId === null) hide($("end-scenario-btn"));
     else show($("end-scenario-btn"));
+    show($("chat-form"));
+    show($("chat-disclaimer"));
     setChatEnabled(true);
     goToView("chat");
 
