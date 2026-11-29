@@ -36,7 +36,8 @@
     aarDone: false,
     dd689Payload: null,
     dd689EncounterId: null,
-    dd689PdfFile: null
+    dd689PdfFile: null,
+    dd689Standalone: false
   };
 
   // ---- DOM helpers ----
@@ -519,6 +520,7 @@
     clearVitalsInputs();
     clearError($("chat-error"));
     hide($("end-scenario-btn"));
+    updateDd689StandaloneVisibility();
     restoringCdt = true;
     stored.messages.forEach(function (m) {
       addMessage(m.role, m.text, m.who, m.lead || undefined);
@@ -556,6 +558,8 @@
     state.dd689Payload = null;
     state.dd689EncounterId = null;
     state.dd689PdfFile = null;
+    state.dd689Standalone = false;
+    updateDd689StandaloneVisibility();
     clearError($("chat-error"));
     // No scenario in clinical decision support mode, so there is nothing
     // to end — the End scenario button only belongs on scenario sessions.
@@ -720,7 +724,14 @@
     return Array.from(bytes, function (b) { return alphabet[b % alphabet.length]; }).join("");
   }
 
+  function updateDd689StandaloneVisibility() {
+    var card = $("dd689-standalone-card");
+    if (!card) return;
+    if (state.tool === "aitmc") show(card); else hide(card);
+  }
+
   function showDd689(payload) {
+    state.dd689Standalone = false;
     state.dd689Payload = payload;
     state.dd689EncounterId = makeEncounterId();
     state.dd689PdfFile = null;
@@ -744,6 +755,7 @@
     $("dd689-disposition").value = p.dd689_disposition || "DUTY";
     $("dd689-other").value = p.other_disposition || "";
     $("dd689-remarks").value = p.remarks || "";
+    if (state.dd689Standalone) hide($("dd689-remarks-label")); else show($("dd689-remarks-label"));
     $("dd689-treatment").value = p.treatment_instructions || "";
     $("dd689-quarters").value = p.quarters || "";
     $("dd689-profile").value = p.duty_limits && !/^(none|no profile|not given)$/i.test(p.duty_limits.trim()) ? "Given" : "Not given";
@@ -761,6 +773,16 @@
   }
 
   $("dd689-open-btn").addEventListener("click", function () {
+    populateDd689Form();
+    show($("dd689-form-panel"));
+    $("dd689-form-panel").scrollIntoView({ block: "nearest" });
+  });
+
+  $("dd689-standalone-open-btn").addEventListener("click", function () {
+    state.dd689Standalone = true;
+    state.dd689Payload = {};
+    state.dd689EncounterId = makeEncounterId();
+    state.dd689PdfFile = null;
     populateDd689Form();
     show($("dd689-form-panel"));
     $("dd689-form-panel").scrollIntoView({ block: "nearest" });

@@ -246,6 +246,29 @@
         <button type="button" id="dd689-open-btn">Generate DD689</button>
       </div>
 
+      <div id="chat-error" class="status error hidden" role="alert"></div>
+
+      <p class="chat-disclaimer">Educational use only — not medical advice, and not a substitute for medical direction.</p>
+
+      <form id="chat-form">
+        <label for="chat-input">Your message</label>
+        <div class="chat-input-row">
+          <textarea id="chat-input" name="message" rows="2"
+                    placeholder="Describe what you see, what you are doing, or ask a question&hellip;"
+                    required></textarea>
+          <button type="submit" id="send-btn">Send</button>
+        </div>
+      </form>
+
+      <div class="chat-actions">
+        <button type="button" class="secondary" id="end-scenario-btn">End scenario</button>
+        <button type="button" class="secondary" id="new-session-btn">New session</button>
+      </div>
+    </div>
+    <div id="dd689-standalone-card" class="card hidden">
+      <h3>DD689 Sick Call Slip Generator</h3>
+      <p>Generate a DD689 without using the AI-TMC chat. This opens the DD689 data collection screen.</p>
+      <button type="button" id="dd689-standalone-open-btn">Open DD689 generator</button>
       <div id="dd689-form-panel" class="aar-panel hidden">
         <h3>Review DD689</h3>
         <p class="approval-message">No patient identifiers are entered here. The PDF carries the Encounter ID only.</p>
@@ -259,7 +282,7 @@
           <select id="dd689-disposition"><option>DUTY</option><option>QUARTERS</option><option>SICK BAY</option><option>HOSPITAL</option><option>OTHER</option></select>
         </label>
         <label>Other disposition <input id="dd689-other" type="text"></label>
-        <label>Remarks <textarea id="dd689-remarks" rows="3"></textarea></label>
+        <label id="dd689-remarks-label">Remarks <textarea id="dd689-remarks" rows="3"></textarea></label>
         <label>Treatment instructions <textarea id="dd689-treatment" rows="3"></textarea></label>
         <label>Quarters <input id="dd689-quarters" type="text"></label>
         <label>Profile
@@ -284,24 +307,6 @@
         <p id="dd689-download" class="hidden"><a id="dd689-download-link" href="#" download>Download DD689 PDF</a> <button type="button" class="secondary" id="dd689-share-btn">Share PDF</button></p>
       </div>
 
-      <div id="chat-error" class="status error hidden" role="alert"></div>
-
-      <p class="chat-disclaimer">Educational use only — not medical advice, and not a substitute for medical direction.</p>
-
-      <form id="chat-form">
-        <label for="chat-input">Your message</label>
-        <div class="chat-input-row">
-          <textarea id="chat-input" name="message" rows="2"
-                    placeholder="Describe what you see, what you are doing, or ask a question&hellip;"
-                    required></textarea>
-          <button type="submit" id="send-btn">Send</button>
-        </div>
-      </form>
-
-      <div class="chat-actions">
-        <button type="button" class="secondary" id="end-scenario-btn">End scenario</button>
-        <button type="button" class="secondary" id="new-session-btn">New session</button>
-      </div>
     </div>
   </section>
 </main>
@@ -316,7 +321,7 @@
 
 <script src="config.js"></script>
 <script src="vendor/pdf-lib.min.js"></script>
-<script src="app.js?v=20261128m"></script>
+<script src="app.js?v=20261128t"></script>
 <script data-goatcounter="https://transatlanticmed.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
