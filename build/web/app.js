@@ -869,22 +869,17 @@
         if (!dd689HasSignature) throw new Error("Signature is required to sign.");
       }
 
-      var templateRes = await fetch("assets/dd689.pdf?v=20261128i");
+      var templateRes = await fetch("assets/dd689.pdf?v=20261128j");
       if (!templateRes.ok) throw new Error("DD689 template did not load.");
       var pdf = await PDFLib.PDFDocument.load(await templateRes.arrayBuffer(), { ignoreEncryption: true });
       var form = pdf.getForm();
       var font = await pdf.embedFont(PDFLib.StandardFonts.Helvetica);
       var disposition = $("dd689-disposition").value;
       var remarksParts = [];
-      if (p.protocol) remarksParts.push("Protocol: " + p.protocol);
-      if (p.adtmc_disposition) remarksParts.push("ADTMC disposition: " + p.adtmc_disposition);
-      if (disposition === "OTHER" && $("dd689-other").value.trim()) remarksParts.push("Other disposition: " + $("dd689-other").value.trim());
-      if ($("dd689-remarks").value.trim()) remarksParts.push($("dd689-remarks").value.trim());
       if ($("dd689-treatment").value.trim()) remarksParts.push("Treatment: " + $("dd689-treatment").value.trim());
       if ($("dd689-quarters").value.trim()) remarksParts.push("Quarters: " + $("dd689-quarters").value.trim());
       remarksParts.push("Profile: " + $("dd689-profile").value);
       if ($("dd689-return").value.trim()) remarksParts.push("Return if: " + $("dd689-return").value.trim());
-      if ($("dd689-aem").value.trim()) remarksParts.push("AEM reviewer: " + $("dd689-aem").value.trim());
       remarksParts.push("Encounter ID: " + encounterId);
 
       setPdfText(form, dd689Fields.condition, $("dd689-condition").value);
@@ -911,7 +906,7 @@
 
       var page = pdf.getPages()[0];
       var disclaimer = "FOR PATIENT AND COMMANDER: AI was used during this patient encounter and to generate this form. No PII or PHI was collected or shared with any third party or AI model. PII appearing on this form was entered locally by the medical provider at the time care was rendered.";
-      var remarksRect = { x: 307.417, y: 384.457, width: 267.166 };
+      var remarksRect = { x: 37.417, y: 384.457, width: 267.166 };
       var disclaimerLines = wrapPdfText(disclaimer, font, 5.2, remarksRect.width - 4);
       disclaimerLines.forEach(function (line, i) {
         page.drawText(line, {
