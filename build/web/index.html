@@ -243,12 +243,8 @@
 
       <div id="dd689-form-panel" class="aar-panel hidden">
         <h3>Review DD689</h3>
-        <p class="approval-message">Patient label and signature stay on this phone. They are not sent to AI-TMC or Render.</p>
+        <p class="approval-message">No patient identifiers are entered here. The PDF carries the Encounter ID only.</p>
         <label>Encounter ID <input id="dd689-encounter-id" type="text" readonly></label>
-        <label>Patient label (name or initials) <input id="dd689-patient-name" type="text" autocomplete="off" placeholder="Name or initials"></label>
-        <label>Last 5 DoD ID (optional) <input id="dd689-dod-id" type="text" inputmode="numeric" autocomplete="off" placeholder="12345"></label>
-        <label>Grade / rank (optional) <input id="dd689-grade" type="text" autocomplete="off"></label>
-        <label>Organization and station (optional) <input id="dd689-organization" type="text" autocomplete="off"></label>
         <label>Date (YYYYMMDD) <input id="dd689-date" type="text" autocomplete="off"></label>
         <label>Condition type
           <select id="dd689-condition-type"><option value="illness">Illness</option><option value="injury">Injury</option></select>
@@ -315,7 +311,7 @@
 
 <script src="config.js"></script>
 <script src="vendor/pdf-lib.min.js"></script>
-<script src="app.js?v=20261128f"></script>
+<script src="app.js?v=20261128g"></script>
 <script data-goatcounter="https://transatlanticmed.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

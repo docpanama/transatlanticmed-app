@@ -729,10 +729,6 @@
     var ymd = now.getFullYear() + String(now.getMonth() + 1).padStart(2, "0") + String(now.getDate()).padStart(2, "0");
     $("dd689-date").value = ymd;
     $("dd689-encounter-id").value = state.dd689EncounterId || "";
-    $("dd689-patient-name").value = "";
-    $("dd689-dod-id").value = "";
-    $("dd689-grade").value = "";
-    $("dd689-organization").value = "";
     hide($("dd689-download"));
     $("dd689-condition-type").value = p.condition_type === "injury" ? "injury" : "illness";
     $("dd689-condition").value = p.medical_condition || "";
@@ -865,8 +861,6 @@
       var encounterId = state.dd689EncounterId || makeEncounterId();
       state.dd689EncounterId = encounterId;
       $("dd689-encounter-id").value = encounterId;
-      var last5 = $("dd689-dod-id").value.replace(/\D/g, "");
-      if (last5 && last5.length !== 5) throw new Error("Last 5 DoD ID must be 5 digits, or leave it blank.");
       if (!p.provider_now) {
         if (!$("dd689-medic-name").value.trim() || !$("dd689-medic-rank").value.trim()) {
           throw new Error("Medic name and rank are required to sign.");
@@ -875,12 +869,11 @@
         if (!dd689HasSignature) throw new Error("Signature is required to sign.");
       }
 
-      var templateRes = await fetch("assets/dd689.pdf?v=20261128f");
+      var templateRes = await fetch("assets/dd689.pdf?v=20261128g");
       if (!templateRes.ok) throw new Error("DD689 template did not load.");
       var pdf = await PDFLib.PDFDocument.load(await templateRes.arrayBuffer(), { ignoreEncryption: true });
       var form = pdf.getForm();
       var font = await pdf.embedFont(PDFLib.StandardFonts.Helvetica);
-      var patientLabel = $("dd689-patient-name").value.trim();
       var disposition = $("dd689-disposition").value;
       var remarksParts = [];
       if (p.protocol) remarksParts.push("Protocol: " + p.protocol);
@@ -896,9 +889,9 @@
 
       setPdfText(form, dd689Fields.condition, $("dd689-condition").value);
       setPdfText(form, dd689Fields.date, $("dd689-date").value);
-      setPdfText(form, dd689Fields.patientName, patientLabel || ("Encounter " + encounterId));
-      setPdfText(form, dd689Fields.dodId, last5 ? ("•••••" + last5) : "");
-      setPdfText(form, dd689Fields.grade, $("dd689-grade").value);
+      setPdfText(form, dd689Fields.patientName, "Encounter " + encounterId);
+      setPdfText(form, dd689Fields.dodId, "");
+      setPdfText(form, dd689Fields.grade, "");
       setPdfText(form, dd689Fields.organization, "");
       setPdfText(form, dd689Fields.remarks, remarksParts.join(" "));
       setPdfCheck(form, dd689Fields.illness, $("dd689-condition-type").value === "illness");
@@ -917,12 +910,6 @@
       } catch (_) { /* keep form if flatten fails */ }
 
       var page = pdf.getPages()[0];
-      var org = $("dd689-organization").value.trim();
-      if (org) {
-        wrapPdfText(org, font, 10, 200).slice(0, 3).forEach(function (line, i) {
-          page.drawText(line, { x: 365, y: 650 - (i * 12), size: 10, font: font, color: PDFLib.rgb(0, 0, 0) });
-        });
-      }
       var sigRect = { x: 307.418, y: 341.258, width: 267.164, height: 25.964 };
       if (p.provider_now) {
         page.drawText("Pending provider signature. Provider Now disposition.", {
