@@ -812,11 +812,11 @@
     return String(value || "").replace(/\s+/g, " ").trim().slice(0, max || 2000);
   }
 
-  function setPdfText(form, name, value) {
+  function setPdfText(form, name, value, fontSize) {
     try {
       var field = form.getTextField(name);
       field.setText(cleanPdfText(value, 2000));
-      field.setFontSize(9);
+      field.setFontSize(fontSize || 9);
     } catch (_) { /* field absent */ }
   }
 
@@ -869,7 +869,7 @@
         if (!dd689HasSignature) throw new Error("Signature is required to sign.");
       }
 
-      var templateRes = await fetch("assets/dd689.pdf?v=20261128g");
+      var templateRes = await fetch("assets/dd689.pdf?v=20261128i");
       if (!templateRes.ok) throw new Error("DD689 template did not load.");
       var pdf = await PDFLib.PDFDocument.load(await templateRes.arrayBuffer(), { ignoreEncryption: true });
       var form = pdf.getForm();
@@ -893,7 +893,7 @@
       setPdfText(form, dd689Fields.dodId, "");
       setPdfText(form, dd689Fields.grade, "");
       setPdfText(form, dd689Fields.organization, "");
-      setPdfText(form, dd689Fields.remarks, remarksParts.join(" "));
+      setPdfText(form, dd689Fields.remarks, remarksParts.join(" "), 7.2);
       setPdfCheck(form, dd689Fields.illness, $("dd689-condition-type").value === "illness");
       setPdfCheck(form, dd689Fields.injury, $("dd689-condition-type").value === "injury");
       setPdfCheck(form, dd689Fields.lodYes, $("dd689-line-duty").value === "yes");
@@ -910,6 +910,18 @@
       } catch (_) { /* keep form if flatten fails */ }
 
       var page = pdf.getPages()[0];
+      var disclaimer = "FOR PATIENT AND COMMANDER: AI was used during this patient encounter and to generate this form. No PII or PHI was collected or shared with any third party or AI model. PII appearing on this form was entered locally by the medical provider at the time care was rendered.";
+      var remarksRect = { x: 307.417, y: 384.457, width: 267.166 };
+      var disclaimerLines = wrapPdfText(disclaimer, font, 5.2, remarksRect.width - 4);
+      disclaimerLines.forEach(function (line, i) {
+        page.drawText(line, {
+          x: remarksRect.x + 2,
+          y: remarksRect.y + 3 + ((disclaimerLines.length - 1 - i) * 6.2),
+          size: 5.2,
+          font: font,
+          color: PDFLib.rgb(0.15, 0.15, 0.15)
+        });
+      });
       var sigRect = { x: 307.418, y: 341.258, width: 267.164, height: 25.964 };
       if (p.provider_now) {
         page.drawText("Pending provider signature. Provider Now disposition.", {
