@@ -81,6 +81,8 @@ p.lede { color: var(--muted); margin: 0 0 16px; }
 /* ---- Tools banner (leads the page) ---- */
 .tools-banner { text-align: center; padding: 14px 0 4px; }
 .tools-banner-title { font-size: 2.8rem; line-height: 1.15; margin: 0 0 6px; }
+.banner-logos { display: flex; justify-content: center; align-items: center; gap: clamp(18px, 5vw, 56px); flex-wrap: wrap; margin: 2px 0 14px; }
+.banner-logos img { height: clamp(92px, 18vw, 150px); width: auto; max-width: 30%; object-fit: contain; }
 .tools-banner-sub { font-family: "Source Serif 4", Georgia, "Times New Roman", serif; color: var(--muted); font-size: 1.2rem; margin: 0 0 18px; }
 .banner-rule { border: none; border-top: 1px solid var(--line); max-width: 420px; margin: 0 auto 18px; }
 /* ---- Brought-to-you-by block (Transatlantic Medical logo) ---- */
