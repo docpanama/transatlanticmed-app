@@ -83,7 +83,7 @@ function newSessionId() {
 const CDT_GREETINGS = {
   role1: 'CLINICAL DECISION SUPPORT MODE. Describe the clinical situation — patient, setting, resources, and what you need help with — and we will work through it together.',
   foxtwo: 'CLINICAL DECISION SUPPORT MODE. Describe the transport situation — patient, phase of movement, resources, and what you need help with — and we will work through it together.',
-  aitmc: 'AI-TMC MODE. Describe the sick call complaint, vital signs, and focused findings. I will route it to the ADTMC protocol, flag red flags, and state the disposition.',
+  aitmc: 'AI-TMC MODE WITH DD689 GENERATOR. Describe the sick call complaint, vital signs, and focused findings. I will route it to the ADTMC protocol, flag red flags, and state the disposition.',
 };
 
 function sessionInstructions(session) {

@@ -304,6 +304,7 @@ select:focus, input:focus, textarea:focus {
   font-size: 0.95rem;
   max-width: 100%;
 }
+.message-lead.aitmc-lead { font-size: 1.45rem; line-height: 1.2; }
 .message .who {
   display: block;
   font-size: 0.75rem;

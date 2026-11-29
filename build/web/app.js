@@ -577,8 +577,11 @@
       // be a <strong> element (messages are textContent-only, no HTML).
       // If the proxy text ever changes shape, this falls back to the
       // plain greeting.
-      var cdtLead = state.tool === "aitmc" ? "AI-TMC MODE." : "CLINICAL DECISION SUPPORT MODE.";
-      if (state.selectedScenarioId === null && sessionData.greeting.indexOf(cdtLead + " ") === 0) {
+      var cdtLead = state.tool === "aitmc" ? "AI-TMC MODE WITH DD689 GENERATOR." : "CLINICAL DECISION SUPPORT MODE.";
+      var oldAitmcLead = "AI-TMC MODE.";
+      if (state.selectedScenarioId === null && state.tool === "aitmc" && sessionData.greeting.indexOf(oldAitmcLead + " ") === 0) {
+        addMessage("model", sessionData.greeting.slice(oldAitmcLead.length + 1), toolName(state.tool), cdtLead);
+      } else if (state.selectedScenarioId === null && sessionData.greeting.indexOf(cdtLead + " ") === 0) {
         addMessage("model", sessionData.greeting.slice(cdtLead.length + 1), toolName(state.tool), cdtLead);
       } else {
         addMessage("model", sessionData.greeting, toolName(state.tool));
@@ -604,6 +607,7 @@
     var body = document.createElement("span");
     if (lead) {
       var leadEl = document.createElement("strong");
+      leadEl.className = lead.indexOf("AI-TMC") === 0 ? "message-lead aitmc-lead" : "message-lead";
       leadEl.textContent = lead;
       body.appendChild(leadEl);
       body.appendChild(document.createTextNode(" " + text));
