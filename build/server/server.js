@@ -317,9 +317,11 @@ app.post('/api/chat', async (req, res) => {
   // block does not exist in clinical decision support.
   let displayReply = session.scenario ? stripStateBlock(reply) : reply;
   let assets = [];
-  if (session.tool === 'role1') {
+  if (session.tool === 'role1' || session.tool === 'foxtwo') {
     const priorAssistant = [...session.history].reverse().find((m) => m.role === 'assistant' && m.content !== reply);
-    const parsedAssets = parseAssetMarkers(displayReply, `${priorAssistant ? priorAssistant.content : ''}\n${message}`);
+    const explicitAssetOrGuidance = /\b(show|display|open|see|view|checklist|chart|diagram|table|reference|guide me|help me think|what should i do|thoughts)\b/i.test(message);
+    const allowAssets = session.tool === 'role1' || !session.scenario || explicitAssetOrGuidance;
+    const parsedAssets = parseAssetMarkers(session.tool, displayReply, `${priorAssistant ? priorAssistant.content : ''}\n${message}`, { allowAssets });
     displayReply = parsedAssets.text;
     assets = parsedAssets.assets;
   }

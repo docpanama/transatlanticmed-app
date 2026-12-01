@@ -353,6 +353,19 @@ check('asset marker parser strips valid markers and ignores invalid IDs', () => 
   assert.strictEqual(fallback.assets[0].asset_id, 'save2-vent');
 });
 
+check('FoxTwo asset parser returns SMOG and Hamilton assets by tool', () => {
+  const norepi = parseAssetMarkers('foxtwo', 'Here is the chart.\n[[ASSET:norepinephrine-chart]]');
+  assert.strictEqual(norepi.assets.length, 1);
+  assert.strictEqual(norepi.assets[0].asset_id, 'norepinephrine-chart');
+  assert.strictEqual(norepi.assets[0].image_url, 'assets/foxtwo-assets/norepinephrine-chart.jpg');
+  const hamilton = parseAssetMarkers('foxtwo', 'Here is the checklist.', 'Show me the Hamilton T1 preop check');
+  assert.strictEqual(hamilton.assets.length, 1);
+  assert.strictEqual(hamilton.assets[0].asset_id, 'hamilton-t1-preop-check');
+  const suppressed = parseAssetMarkers('foxtwo', 'State update.\n[[ASSET:norepinephrine-chart]]', 'Continue transport', { allowAssets: false });
+  assert.strictEqual(suppressed.assets.length, 0);
+  assert.ok(!suppressed.text.includes('[[ASSET:'));
+});
+
 (async () => {
   if (process.env.AAR_PROBE === '1') {
     console.log('probe - POSTing ONE clearly-marked test payload to the AAR service…');

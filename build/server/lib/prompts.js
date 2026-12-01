@@ -36,8 +36,9 @@ function loadPrompts() {
         const lines = raw.split('\n');
         const sep = lines.findIndex((l) => l.trim() === '---');
         const body = (sep >= 0 ? lines.slice(sep + 1).join('\n') : raw).trim();
-        prompts[tool] = tool === 'role1' && assetCatalogText()
-          ? `${body}\n\n${assetCatalogText()}`
+        const catalog = assetCatalogText(tool);
+        prompts[tool] = catalog
+          ? `${body}\n\n${catalog}`
           : body;
         delete errors[tool];
       }

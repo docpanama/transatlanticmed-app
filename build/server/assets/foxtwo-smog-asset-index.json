@@ -1,0 +1,1258 @@
+{
+  "version": "2026-11-30",
+  "tool": "foxtwo",
+  "scope": "curated",
+  "status": "indexed_not_yet_hosted",
+  "source_documents": [
+    {
+      "name": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_file": "00 FY 26 SMOG.pdf",
+      "pages": 239,
+      "page_basis": "SMOG printed page numbers, which match PDF page numbers in the supplied file"
+    },
+    {
+      "name": "Hamilton Medical HAMILTON-T1 Quick Guide v3.0.x",
+      "source_url": "https://www.hamilton-medical.com/dam/jcr:687357c1-9f2e-4cf0-b4c0-6b7c991ea532/HAMILTON-T1-quick-guide-v3.0.x-en-10117960.00.pdf",
+      "page_basis": "printed Quick Guide pages"
+    }
+  ],
+  "curation_notes": [
+    "Curated visual-aid index only. Medication monograph pages and dense protocol text pages are deferred unless Matt expands scope.",
+    "MWD and K9 assets are excluded from this human critical care transport index.",
+    "FoxTwo asset offers should be proactive in clinical decision support mode and restrained in simulation mode: explicit learner request or guidance-gate use only.",
+    "Deterministic fallback should return one best asset. Aliases are included to reduce trigger misses and concentration confusion for epinephrine charts."
+  ],
+  "excluded_or_deferred": [
+    "SMOG medication monograph pages 89-160, except standalone medication charts indexed here",
+    "SMOG protocol text pages without a standalone visual aid, except Ventilator Management and MARCHE2",
+    "MWD pages 81-88 and K9 TCCC card pages 229-230",
+    "Procedure text pages without a display-worthy diagram, checklist, or photo sequence"
+  ],
+  "assets": [
+    {
+      "asset_id": "smog-ventilator-management",
+      "title": "Ventilator Management",
+      "type": "protocol",
+      "category": "ventilator",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        15,
+        16,
+        17
+      ],
+      "trigger_topics": [
+        "ventilator management",
+        "PEEP FiO2",
+        "ventilator troubleshooting",
+        "ARDSNet"
+      ],
+      "aliases": [
+        "vent management",
+        "ventilator settings"
+      ],
+      "display_mode": "multi_page",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": "SMOG ventilator section. Use for general ventilator management and troubleshooting offers."
+    },
+    {
+      "asset_id": "hamilton-t1-preop-check",
+      "title": "HAMILTON-T1 Preoperational Check",
+      "type": "checklist",
+      "category": "ventilator",
+      "source_document": "Hamilton Medical HAMILTON-T1 Quick Guide v3.0.x",
+      "source_pages": [
+        23,
+        24,
+        25,
+        26
+      ],
+      "trigger_topics": [
+        "Hamilton T1",
+        "preoperational check",
+        "preop check",
+        "tightness test",
+        "flow sensor calibration"
+      ],
+      "aliases": [
+        "Hamilton",
+        "T1",
+        "HAMILTON-T1",
+        "Hamilton ventilator"
+      ],
+      "display_mode": "multi_page",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": "External manufacturer source directed by Matt on 2026-11-30. Source pages are printed Quick Guide pages. Source URL: https://www.hamilton-medical.com/dam/jcr:687357c1-9f2e-4cf0-b4c0-6b7c991ea532/HAMILTON-T1-quick-guide-v3.0.x-en-10117960.00.pdf"
+    },
+    {
+      "asset_id": "zoll-731-premission-checks",
+      "title": "Zoll 731 Ventilator Pre-Mission Checks",
+      "type": "checklist",
+      "category": "ventilator",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        171,
+        172
+      ],
+      "trigger_topics": [
+        "Zoll 731",
+        "731 ventilator",
+        "pre-mission checks"
+      ],
+      "aliases": [
+        "Zoll 731",
+        "731"
+      ],
+      "display_mode": "multi_page",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "impact-754-premission-checks",
+      "title": "Impact 754 Ventilator Pre-Mission Checks",
+      "type": "checklist",
+      "category": "ventilator",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180
+      ],
+      "trigger_topics": [
+        "Impact 754",
+        "Zoll 754",
+        "754 ventilator",
+        "pre-mission checks"
+      ],
+      "aliases": [
+        "Zoll 754",
+        "Impact 754",
+        "754"
+      ],
+      "display_mode": "multi_page",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": "SMOG table of contents labels this section Zoll 754; page headers read Impact 754."
+    },
+    {
+      "asset_id": "impact-754-inflight-emergencies",
+      "title": "Impact 754 Ventilator In-Flight Emergencies",
+      "type": "checklist",
+      "category": "ventilator",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188
+      ],
+      "trigger_topics": [
+        "Impact 754 emergencies",
+        "ventilator emergency",
+        "in-flight ventilator problem"
+      ],
+      "aliases": [
+        "Zoll 754 emergencies",
+        "754 emergency"
+      ],
+      "display_mode": "multi_page",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": "SMOG table of contents labels this section Zoll 754; page headers read Impact 754."
+    },
+    {
+      "asset_id": "adult-bradyarrhythmia",
+      "title": "Adult Bradyarrhythmia",
+      "type": "algorithm",
+      "category": "als_pals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        53
+      ],
+      "trigger_topics": [
+        "bradycardia",
+        "bradyarrhythmia",
+        "adult bradycardia"
+      ],
+      "aliases": [
+        "adult bradycardia"
+      ],
+      "display_mode": "image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "adult-cardiac-arrest",
+      "title": "Adult Cardiac Arrest",
+      "type": "algorithm",
+      "category": "als_pals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        54
+      ],
+      "trigger_topics": [
+        "cardiac arrest",
+        "adult arrest",
+        "CPR"
+      ],
+      "aliases": [
+        "adult cardiac arrest"
+      ],
+      "display_mode": "image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "adult-acute-coronary-syndromes",
+      "title": "Adult Acute Coronary Syndromes",
+      "type": "algorithm",
+      "category": "als_pals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        55,
+        56
+      ],
+      "trigger_topics": [
+        "ACS",
+        "acute coronary syndrome",
+        "STEMI",
+        "chest pain"
+      ],
+      "aliases": [
+        "acute coronary syndromes"
+      ],
+      "display_mode": "multi_page",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "adult-post-cardiac-arrest-care",
+      "title": "Adult Post-Cardiac Arrest Care",
+      "type": "algorithm",
+      "category": "als_pals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        57,
+        58
+      ],
+      "trigger_topics": [
+        "post cardiac arrest",
+        "ROSC",
+        "post arrest care"
+      ],
+      "aliases": [
+        "post-cardiac arrest"
+      ],
+      "display_mode": "multi_page",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "adult-acute-stroke",
+      "title": "Adult Acute Stroke",
+      "type": "algorithm",
+      "category": "als_pals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        59,
+        60
+      ],
+      "trigger_topics": [
+        "stroke",
+        "acute stroke",
+        "thrombolysis"
+      ],
+      "aliases": [
+        "adult stroke"
+      ],
+      "display_mode": "multi_page",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "adult-tachyarrhythmia",
+      "title": "Adult Tachyarrhythmia",
+      "type": "algorithm",
+      "category": "als_pals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        61
+      ],
+      "trigger_topics": [
+        "tachycardia",
+        "tachyarrhythmia",
+        "adult tachycardia"
+      ],
+      "aliases": [
+        "adult tachycardia"
+      ],
+      "display_mode": "image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "pediatric-bradycardia-with-pulse",
+      "title": "Pediatric Bradycardia With a Pulse",
+      "type": "algorithm",
+      "category": "als_pals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        62,
+        63
+      ],
+      "trigger_topics": [
+        "pediatric bradycardia",
+        "child bradycardia"
+      ],
+      "aliases": [
+        "peds bradycardia"
+      ],
+      "display_mode": "multi_page",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "pediatric-cardiac-arrest",
+      "title": "Pediatric Cardiac Arrest",
+      "type": "algorithm",
+      "category": "als_pals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        64
+      ],
+      "trigger_topics": [
+        "pediatric cardiac arrest",
+        "child arrest",
+        "PALS arrest"
+      ],
+      "aliases": [
+        "peds cardiac arrest"
+      ],
+      "display_mode": "image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "pediatric-tachycardia-with-pulse",
+      "title": "Pediatric Tachycardia With a Pulse",
+      "type": "algorithm",
+      "category": "als_pals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        65
+      ],
+      "trigger_topics": [
+        "pediatric tachycardia",
+        "child tachycardia"
+      ],
+      "aliases": [
+        "peds tachycardia"
+      ],
+      "display_mode": "image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "pediatric-respiratory-distress-failure",
+      "title": "Pediatric Respiratory Distress or Failure",
+      "type": "algorithm",
+      "category": "als_pals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        66,
+        67
+      ],
+      "trigger_topics": [
+        "pediatric respiratory distress",
+        "pediatric respiratory failure"
+      ],
+      "aliases": [
+        "peds respiratory distress"
+      ],
+      "display_mode": "multi_page",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "pediatric-general-shock",
+      "title": "Pediatric General Shock",
+      "type": "algorithm",
+      "category": "als_pals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        68
+      ],
+      "trigger_topics": [
+        "pediatric shock",
+        "child shock"
+      ],
+      "aliases": [
+        "peds shock"
+      ],
+      "display_mode": "image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "pediatric-septic-shock",
+      "title": "Pediatric Septic Shock",
+      "type": "algorithm",
+      "category": "als_pals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        69,
+        70
+      ],
+      "trigger_topics": [
+        "pediatric septic shock",
+        "child sepsis"
+      ],
+      "aliases": [
+        "peds septic shock"
+      ],
+      "display_mode": "multi_page",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "amiodarone-chart",
+      "title": "Amiodarone Chart",
+      "type": "chart",
+      "category": "medication_charts",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        96
+      ],
+      "trigger_topics": [
+        "amiodarone",
+        "amiodarone infusion",
+        "amiodarone dosing"
+      ],
+      "aliases": [
+        "amio"
+      ],
+      "display_mode": "image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "antibiotic-therapy-chart",
+      "title": "Antibiotic Therapy Chart",
+      "type": "chart",
+      "category": "medication_charts",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        97
+      ],
+      "trigger_topics": [
+        "antibiotic therapy",
+        "antibiotics",
+        "antibiotic choice"
+      ],
+      "aliases": [
+        "antibiotic chart"
+      ],
+      "display_mode": "image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "dopamine-chart",
+      "title": "Dopamine Chart",
+      "type": "chart",
+      "category": "medication_charts",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        110
+      ],
+      "trigger_topics": [
+        "dopamine",
+        "dopamine infusion",
+        "dopamine dosing"
+      ],
+      "aliases": [
+        "dopa"
+      ],
+      "display_mode": "image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "epinephrine-1mg-ml-chart",
+      "title": "Epinephrine 1 mg/mL Chart",
+      "type": "chart",
+      "category": "medication_charts",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        112
+      ],
+      "trigger_topics": [
+        "epinephrine 1 mg/mL",
+        "epinephrine infusion",
+        "epi infusion"
+      ],
+      "aliases": [
+        "epi 1 mg/ml",
+        "epinephrine 1mg"
+      ],
+      "display_mode": "image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "epinephrine-0-1mg-ml-chart",
+      "title": "Epinephrine 0.1 mg/mL Chart",
+      "type": "chart",
+      "category": "medication_charts",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        114
+      ],
+      "trigger_topics": [
+        "epinephrine 0.1 mg/mL",
+        "push dose epinephrine",
+        "epinephrine pressor"
+      ],
+      "aliases": [
+        "epi 0.1 mg/ml",
+        "push dose epi"
+      ],
+      "display_mode": "image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "fentanyl-chart",
+      "title": "Fentanyl Chart",
+      "type": "chart",
+      "category": "medication_charts",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        118
+      ],
+      "trigger_topics": [
+        "fentanyl",
+        "fentanyl infusion",
+        "fentanyl dosing"
+      ],
+      "aliases": [
+        "fentanyl drip"
+      ],
+      "display_mode": "image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "ketamine-chart",
+      "title": "Ketamine Chart",
+      "type": "chart",
+      "category": "medication_charts",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        125
+      ],
+      "trigger_topics": [
+        "ketamine",
+        "ketamine infusion",
+        "ketamine dosing"
+      ],
+      "aliases": [
+        "ketamine drip"
+      ],
+      "display_mode": "image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "norepinephrine-chart",
+      "title": "Norepinephrine Chart",
+      "type": "chart",
+      "category": "medication_charts",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        144
+      ],
+      "trigger_topics": [
+        "norepinephrine",
+        "norepinephrine infusion",
+        "norepinephrine dosing",
+        "Levophed"
+      ],
+      "aliases": [
+        "norepi",
+        "levophed",
+        "norepinephrine drip"
+      ],
+      "display_mode": "image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "propofol-chart",
+      "title": "Propofol Chart",
+      "type": "chart",
+      "category": "medication_charts",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        153
+      ],
+      "trigger_topics": [
+        "propofol",
+        "propofol infusion",
+        "propofol dosing"
+      ],
+      "aliases": [
+        "propofol drip"
+      ],
+      "display_mode": "image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "y-site-compatibility-chart",
+      "title": "Y-Site Compatibility Chart",
+      "type": "chart",
+      "category": "medication_charts",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        161,
+        162,
+        163
+      ],
+      "trigger_topics": [
+        "Y-site compatibility",
+        "drug compatibility",
+        "Y site"
+      ],
+      "aliases": [
+        "compatability",
+        "Y-site",
+        "Y site compatibility"
+      ],
+      "display_mode": "multi_page",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": "SMOG table of contents spells the title COMPATABILITY."
+    },
+    {
+      "asset_id": "fluid-volume-for-dilution",
+      "title": "Fluid Volume for Dilution",
+      "type": "chart",
+      "category": "medication_charts",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        164
+      ],
+      "trigger_topics": [
+        "fluid volume for dilution",
+        "dilution volume",
+        "drug dilution"
+      ],
+      "aliases": [
+        "dilution chart"
+      ],
+      "display_mode": "image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "vasopressor-priority-chart",
+      "title": "Vasopressor Priority Chart",
+      "type": "chart",
+      "category": "medication_charts",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        165
+      ],
+      "trigger_topics": [
+        "vasopressor priority",
+        "vasopressor choice",
+        "pressor choice",
+        "shock type"
+      ],
+      "aliases": [
+        "pressor priority"
+      ],
+      "display_mode": "image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "burn-fluid-resuscitation",
+      "title": "Burn Fluid Resuscitation",
+      "type": "chart",
+      "category": "clinical_visuals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        24
+      ],
+      "trigger_topics": [
+        "burn fluid resuscitation",
+        "Rule of Nines",
+        "burn percentage"
+      ],
+      "aliases": [
+        "Rules of 9s",
+        "burn chart"
+      ],
+      "display_mode": "cropped_image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": "Crop the Rules of 9s estimation chart for preview; retain full page PDF."
+    },
+    {
+      "asset_id": "global-snake-envenomation-diagram",
+      "title": "Global Snake Envenomation Syndrome Diagram",
+      "type": "diagram",
+      "category": "clinical_visuals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        39
+      ],
+      "trigger_topics": [
+        "snake envenomation",
+        "snakebite syndrome",
+        "antivenom"
+      ],
+      "aliases": [
+        "snakebite"
+      ],
+      "display_mode": "cropped_image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": "Crop the syndrome diagram and adjacent syndrome table for preview; retain full page PDF."
+    },
+    {
+      "asset_id": "global-spider-envenomation-table",
+      "title": "Global Spider Envenomation Table",
+      "type": "table",
+      "category": "clinical_visuals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        42
+      ],
+      "trigger_topics": [
+        "spider envenomation",
+        "spider bite"
+      ],
+      "aliases": [
+        "spider bite"
+      ],
+      "display_mode": "cropped_image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": "Crop the spider comparison table for preview; retain full page PDF."
+    },
+    {
+      "asset_id": "marche2",
+      "title": "MARCHE2",
+      "type": "chart",
+      "category": "clinical_visuals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        77
+      ],
+      "trigger_topics": [
+        "MARCHE2",
+        "MARCH",
+        "trauma priorities"
+      ],
+      "aliases": [
+        "MARCHE"
+      ],
+      "display_mode": "image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "ecg-12-lead-placement",
+      "title": "12-Lead Electrocardiogram Placement",
+      "type": "diagram",
+      "category": "clinical_visuals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        207
+      ],
+      "trigger_topics": [
+        "12-lead ECG",
+        "12 lead placement",
+        "ECG leads"
+      ],
+      "aliases": [
+        "12 lead",
+        "ECG placement"
+      ],
+      "display_mode": "cropped_image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": "Crop the lead placement diagram for preview; retain full page PDF."
+    },
+    {
+      "asset_id": "lund-browder-burn-adult",
+      "title": "Lund-Browder Burn Estimate Chart, Adult",
+      "type": "chart",
+      "category": "clinical_visuals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        210
+      ],
+      "trigger_topics": [
+        "Lund-Browder adult",
+        "adult burn estimate",
+        "TBSA"
+      ],
+      "aliases": [
+        "Lund Browder adult"
+      ],
+      "display_mode": "image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "lund-browder-burn-infant",
+      "title": "Lund-Browder Burn Estimate Chart, Infant",
+      "type": "chart",
+      "category": "clinical_visuals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        211
+      ],
+      "trigger_topics": [
+        "Lund-Browder infant",
+        "infant burn estimate",
+        "pediatric TBSA"
+      ],
+      "aliases": [
+        "Lund Browder infant"
+      ],
+      "display_mode": "image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "escharotomy",
+      "title": "Escharotomy",
+      "type": "diagram",
+      "category": "clinical_visuals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        212,
+        213,
+        214
+      ],
+      "trigger_topics": [
+        "escharotomy",
+        "burn escharotomy"
+      ],
+      "aliases": [
+        "escharotomy diagram"
+      ],
+      "display_mode": "multi_page",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "rass-sedation-scale",
+      "title": "Richmond Agitation Sedation Scale",
+      "type": "reference",
+      "category": "clinical_visuals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        222
+      ],
+      "trigger_topics": [
+        "RASS",
+        "sedation scale",
+        "Richmond Agitation Sedation Scale"
+      ],
+      "aliases": [
+        "sedation score"
+      ],
+      "display_mode": "cropped_image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": "Appendix D within Post-Operative and CC Interfacility Transfer. Crop the RASS table for preview; retain full page PDF."
+    },
+    {
+      "asset_id": "facility-transfer-checklist",
+      "title": "Facility Transfer Checklist",
+      "type": "checklist",
+      "category": "clinical_visuals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        224
+      ],
+      "trigger_topics": [
+        "facility transfer",
+        "transfer checklist",
+        "interfacility transfer"
+      ],
+      "aliases": [
+        "transfer checklist"
+      ],
+      "display_mode": "image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "tccc-card",
+      "title": "Tactical Combat Casualty Care Card",
+      "type": "form",
+      "category": "clinical_visuals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        227,
+        228
+      ],
+      "trigger_topics": [
+        "TCCC card",
+        "casualty card",
+        "DD Form 1380"
+      ],
+      "aliases": [
+        "TCCC"
+      ],
+      "display_mode": "multi_page",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "medevac-request-card",
+      "title": "MEDEVAC Request Card",
+      "type": "form",
+      "category": "clinical_visuals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        231,
+        232
+      ],
+      "trigger_topics": [
+        "MEDEVAC request",
+        "9-line",
+        "medevac card"
+      ],
+      "aliases": [
+        "9 line",
+        "MEDEVAC"
+      ],
+      "display_mode": "multi_page",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "common-laboratory-values",
+      "title": "Common Laboratory Values",
+      "type": "reference",
+      "category": "clinical_visuals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        233
+      ],
+      "trigger_topics": [
+        "lab values",
+        "laboratory values",
+        "normal labs"
+      ],
+      "aliases": [
+        "labs"
+      ],
+      "display_mode": "image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "oxygen-cylinder-life",
+      "title": "Oxygen Cylinder Life",
+      "type": "chart",
+      "category": "clinical_visuals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        234
+      ],
+      "trigger_topics": [
+        "oxygen cylinder life",
+        "oxygen duration",
+        "cylinder duration"
+      ],
+      "aliases": [
+        "O2 cylinder"
+      ],
+      "display_mode": "image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "vital-functions-assessment",
+      "title": "Vital Functions Assessment Reference Chart",
+      "type": "reference",
+      "category": "clinical_visuals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        235,
+        236,
+        237,
+        238
+      ],
+      "trigger_topics": [
+        "vital functions",
+        "GCS",
+        "pediatric vitals",
+        "Broselow"
+      ],
+      "aliases": [
+        "vital signs chart",
+        "GCS chart"
+      ],
+      "display_mode": "multi_page",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    },
+    {
+      "asset_id": "useful-calculations",
+      "title": "Useful Calculations",
+      "type": "reference",
+      "category": "clinical_visuals",
+      "source_document": "FY26 SMOG (U.S. Army Aeromedical Evacuation Standard Medical Operating Guidelines)",
+      "source_pages": [
+        239
+      ],
+      "trigger_topics": [
+        "useful calculations",
+        "pediatric formulas",
+        "MAP",
+        "CPP"
+      ],
+      "aliases": [
+        "calculations"
+      ],
+      "display_mode": "image",
+      "priority": "core",
+      "mode_constraints": [
+        "cdt_proactive_offer",
+        "simulation_explicit_request_or_guidance_only"
+      ],
+      "status": "indexed_not_yet_hosted",
+      "notes": ""
+    }
+  ]
+}

@@ -618,7 +618,7 @@
       card.appendChild(img);
       var source = document.createElement("p");
       source.className = "asset-source";
-      source.textContent = (asset.source_document || "Role1 reference") + (asset.source_pages ? ", page " + asset.source_pages.join(", ") : "");
+      source.textContent = (asset.source_document || "Reference asset") + (asset.source_pages ? ", page " + asset.source_pages.join(", ") : "");
       card.appendChild(source);
       var actions = document.createElement("div");
       actions.className = "asset-actions";
