@@ -44,7 +44,34 @@ function publicAsset(asset) {
   };
 }
 
-function parseAssetMarkers(text) {
+function normalizeText(value) {
+  return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+const ASSET_ALIASES = {
+  'save2-vent': ['save2', 'save ii', 'save 2', 'save2 ventilator', 'save ii ventilator'],
+};
+
+function selectAssetsForTurn(replyText, contextText) {
+  const reply = normalizeText(replyText);
+  const context = normalizeText(contextText);
+  const combined = `${context} ${reply}`;
+  const displayIntent = /\b(show|display|open|see|view|checklist|form|diagram|card|sheet|plan)\b/.test(context)
+    || /\b(do you want|i have|here is|here's)\b/.test(reply);
+  if (!displayIntent) return [];
+  const scored = assets.map((asset) => {
+    let score = 0;
+    const phrases = [asset.asset_id.replace(/-/g, ' '), asset.title, ...(asset.trigger_topics || []), ...(ASSET_ALIASES[asset.asset_id] || [])];
+    for (const phrase of phrases) {
+      const p = normalizeText(phrase);
+      if (p && combined.includes(p)) score += p.split(' ').length + 2;
+    }
+    return { asset, score };
+  }).filter((x) => x.score >= 4).sort((a, b) => b.score - a.score);
+  return scored.slice(0, 2).map((x) => publicAsset(x.asset));
+}
+
+function parseAssetMarkers(text, contextText) {
   const found = [];
   const seen = new Set();
   const cleaned = String(text || '').replace(/\[\[ASSET:([a-z0-9-]+)\]\]/gi, (match, id) => {
@@ -55,9 +82,17 @@ function parseAssetMarkers(text) {
     }
     return '';
   }).replace(/\n{3,}/g, '\n\n').trim();
+  if (!found.length) {
+    for (const asset of selectAssetsForTurn(cleaned, contextText)) {
+      if (!seen.has(asset.asset_id)) {
+        seen.add(asset.asset_id);
+        found.push(asset);
+      }
+    }
+  }
   return { text: cleaned, assets: found };
 }
 
 loadAssets();
 
-module.exports = { loadAssets, assetCatalogText, parseAssetMarkers };
+module.exports = { loadAssets, assetCatalogText, parseAssetMarkers, selectAssetsForTurn };

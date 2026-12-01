@@ -318,7 +318,8 @@ app.post('/api/chat', async (req, res) => {
   let displayReply = session.scenario ? stripStateBlock(reply) : reply;
   let assets = [];
   if (session.tool === 'role1') {
-    const parsedAssets = parseAssetMarkers(displayReply);
+    const priorAssistant = [...session.history].reverse().find((m) => m.role === 'assistant' && m.content !== reply);
+    const parsedAssets = parseAssetMarkers(displayReply, `${priorAssistant ? priorAssistant.content : ''}\n${message}`);
     displayReply = parsedAssets.text;
     assets = parsedAssets.assets;
   }

@@ -348,6 +348,9 @@ check('asset marker parser strips valid markers and ignores invalid IDs', () => 
   assert.strictEqual(parsed.assets.length, 1);
   assert.strictEqual(parsed.assets[0].asset_id, 'save2-vent');
   assert.strictEqual(parsed.assets[0].image_url, 'assets/role1-assets/save2-vent.jpg');
+  const fallback = parseAssetMarkers('Here is the checklist.', 'Show me the SAVE2 ventilator checklist');
+  assert.strictEqual(fallback.assets.length, 1);
+  assert.strictEqual(fallback.assets[0].asset_id, 'save2-vent');
 });
 
 (async () => {
