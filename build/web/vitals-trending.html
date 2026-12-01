@@ -347,7 +347,18 @@
   $('addBtn').addEventListener('click', ()=>{ const r = makeReading(); if(r) addReading(r); });
   $('demoBtn').addEventListener('click', loadDemo);
   $('undoBtn').addEventListener('click', ()=>{ readings.pop(); save(); render(); });
-  $('clearBtn').addEventListener('click', ()=>{ if(confirm('Clear all readings in this tab?')){ readings=[]; save(); render(); } });
+  let clearArmed = false;
+  $('clearBtn').addEventListener('click', ()=>{
+    if(!clearArmed){
+      clearArmed = true;
+      $('clearBtn').textContent = 'Click again to clear chart';
+      setTimeout(()=>{ clearArmed = false; $('clearBtn').textContent = 'Clear chart'; }, 5000);
+      return;
+    }
+    clearArmed = false;
+    $('clearBtn').textContent = 'Clear chart';
+    readings=[]; save(); render();
+  });
   $('csvBtn').addEventListener('click', exportCsv);
   $('printBtn').addEventListener('click', ()=>window.print());
   $('warningDismiss').addEventListener('click', ()=>{ dismissedDueKey = $('warningBox').dataset.dueKey || ''; updateTimer(); });
