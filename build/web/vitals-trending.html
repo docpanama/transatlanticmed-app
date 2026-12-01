@@ -95,7 +95,8 @@
     <input id="mapOverride" type="number" inputmode="numeric" placeholder="Auto from BP">
     <div class="calc" id="calcBox">MAP: --<br>Shock Index: --</div>
     <div class="actions">
-      <button class="primary" id="addBtn" type="button">Add reading to chart</button>
+      <button class="primary" id="addBtn" type="button">Finish reading, next time</button>
+      <button class="secondary" id="sameTimeBtn" type="button">Use last reading time</button>
       <button class="secondary" id="demoBtn" type="button">Load demo readings</button>
       <button class="secondary" id="undoBtn" type="button">Remove last reading</button>
       <button class="secondary" id="csvBtn" type="button">Export CSV</button>
@@ -103,7 +104,7 @@
       <button class="danger" id="clearBtn" type="button">Clear chart</button>
     </div>
     <div class="timer" id="timerBox">No readings yet. Add a reading to start the interval timer.</div>
-    <p class="hint">Blank fields are skipped. A line segment is drawn only between consecutive readings that both have that vital sign.</p>
+    <p class="hint">Type a vital sign and press Enter to plot it at the current reading time. Add more vitals the same way. Use Finish reading, next time only when moving to the next time column.</p>
   </section>
 
   <section class="panel chartPanel" aria-label="Trending chart">
@@ -189,35 +190,76 @@
     const c = calcFromInputs();
     $('calcBox').innerHTML = 'MAP: ' + (c.map === null ? '--' : c.map) + '<br>Shock Index: ' + (c.si === null ? '--' : c.si.toFixed(2));
   }
-  function makeReading(){
+  function makeReading(silent){
     const timeVal = $('readingTime').value;
     const time = timeVal ? new Date(timeVal) : new Date();
     const sbp = num('sbp'), dbp = num('dbp'), hr = num('hr'), rr = num('rr'), spo2 = num('spo2'), etco2 = num('etco2');
     const temp = num('temp'), tempUnit = $('tempUnit').value;
+    const mapOverride = num('mapOverride');
     const c = calcFromInputs();
     if([sbp,dbp,hr,rr,spo2,etco2,temp,c.map].every(v => v === null)){
-      alert('Enter at least one vital sign.');
+      if(!silent) alert('Enter at least one vital sign.');
       return null;
     }
-    return {
+    const r = {
       time: time.toISOString(), sbp, dbp, hr, rr, spo2, etco2,
-      temp, tempUnit, tempPlot: temp,
+      temp, tempUnit, tempPlot: temp, mapOverride,
       map: c.map, si: c.si, siPlot: c.si === null ? null : c.si*100
     };
+    recalcDerived(r);
+    return r;
   }
-  function addReading(r){
-    readings.push(r);
+  function minuteKey(iso){ return Math.floor(new Date(iso).getTime()/60000); }
+  function recalcDerived(r){
+    r.tempPlot = r.temp;
+    if(r.mapOverride !== null && r.mapOverride !== undefined){ r.map = r.mapOverride; }
+    else if(r.sbp !== null && r.dbp !== null){ r.map = Math.round(r.dbp + (r.sbp-r.dbp)/3); }
+    else { r.map = null; }
+    r.si = (r.hr !== null && r.sbp !== null && r.sbp !== 0) ? r.hr/r.sbp : null;
+    r.siPlot = r.si === null ? null : r.si*100;
+  }
+  function mergeReading(existing, incoming){
+    ['sbp','dbp','hr','rr','spo2','etco2','temp','mapOverride'].forEach(k=>{
+      if(incoming[k] !== null && incoming[k] !== undefined) existing[k] = incoming[k];
+    });
+    if(incoming.temp !== null){ existing.tempUnit = incoming.tempUnit; }
+    recalcDerived(existing);
+    return existing;
+  }
+  function isComplete(r){
+    return ['sbp','dbp','hr','rr','spo2','temp'].every(k=>r[k] !== null && r[k] !== undefined);
+  }
+  function firstMissingField(r){
+    const map = {sbp:'sbp', dbp:'dbp', hr:'hr', rr:'rr', spo2:'spo2', etco2:'etco2', temp:'temp'};
+    for(const k of ['sbp','dbp','hr','rr','spo2','etco2','temp']){ if(r[k] === null || r[k] === undefined) return map[k]; }
+    return 'sbp';
+  }
+  function addReading(r, advanceAfter){
+    const idx = readings.findIndex(x=>minuteKey(x.time) === minuteKey(r.time));
+    let final = r;
+    if(idx >= 0){ final = mergeReading(readings[idx], r); }
+    else { readings.push(r); }
     readings.sort((a,b)=>new Date(a.time)-new Date(b.time));
     save();
     dismissedDueKey = '';
     snoozeUntil = 0;
     render();
-    const next = new Date(new Date(r.time).getTime() + intervalMinutes()*60000);
-    $('readingTime').value = localInputValue(next);
+    if(advanceAfter){
+      const next = new Date(new Date(final.time).getTime() + intervalMinutes()*60000);
+      $('readingTime').value = localInputValue(next);
+    } else {
+      $('readingTime').value = localInputValue(new Date(final.time));
+    }
     ['sbp','dbp','hr','rr','spo2','etco2','temp','mapOverride'].forEach(id=>$(id).value='');
     updateCalc();
-    $('sbp').focus();
+    $(advanceAfter ? 'sbp' : firstMissingField(final)).focus();
     const wrap = $('chartWrap'); wrap.scrollLeft = wrap.scrollWidth;
+    return final;
+  }
+  function commitEnteredVitals(advanceAfter, silent){
+    const r = makeReading(silent);
+    if(!r) return null;
+    return addReading(r, advanceAfter);
   }
   function yFor(value, top, rowH){
     if(value === null || value === undefined || !Number.isFinite(value)) return null;
@@ -344,7 +386,25 @@
   ['sbp','dbp','hr','mapOverride'].forEach(id=>$(id).addEventListener('input', updateCalc));
   $('intervalPreset').addEventListener('change', ()=>{ if($('intervalPreset').value !== 'custom'){ $('intervalCustom').value = $('intervalPreset').value; } updateTimer(); });
   $('intervalCustom').addEventListener('input', updateTimer);
-  $('addBtn').addEventListener('click', ()=>{ const r = makeReading(); if(r) addReading(r); });
+  $('addBtn').addEventListener('click', ()=>{ commitEnteredVitals(true, false); });
+  $('sameTimeBtn').addEventListener('click', ()=>{
+    if(readings.length===0) return;
+    const last = readings[readings.length-1];
+    $('readingTime').value = localInputValue(new Date(last.time));
+    $(firstMissingField(last)).focus();
+  });
+  const entryOrder = ['sbp','dbp','hr','rr','spo2','etco2','temp','tempUnit','mapOverride'];
+  entryOrder.forEach((id, i)=>{
+    $(id).addEventListener('keydown', e=>{
+      if(e.key !== 'Enter') return;
+      e.preventDefault();
+      const final = commitEnteredVitals(false, true);
+      if(!final){
+        const nextId = entryOrder[i+1];
+        if(nextId) $(nextId).focus(); else $('addBtn').focus();
+      }
+    });
+  });
   $('demoBtn').addEventListener('click', loadDemo);
   $('undoBtn').addEventListener('click', ()=>{ readings.pop(); save(); render(); });
   let clearArmed = false;
