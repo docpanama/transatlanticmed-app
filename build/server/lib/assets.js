@@ -68,7 +68,7 @@ function selectAssetsForTurn(replyText, contextText) {
     }
     return { asset, score };
   }).filter((x) => x.score >= 4).sort((a, b) => b.score - a.score);
-  return scored.slice(0, 2).map((x) => publicAsset(x.asset));
+  return scored.slice(0, 1).map((x) => publicAsset(x.asset));
 }
 
 function parseAssetMarkers(text, contextText) {
