@@ -76,8 +76,13 @@
     </select>
     <label for="intervalCustom">Custom interval, minutes</label>
     <input id="intervalCustom" type="number" min="1" step="1" value="20">
-    <label for="readingTime">Reading time</label>
+    <label for="readingTime">Window time, chart column</label>
     <input id="readingTime" type="datetime-local">
+    <label for="entryTime">Entry time for next vital</label>
+    <div class="grid2">
+      <input id="entryTime" type="datetime-local">
+      <button class="secondary" id="entryNowBtn" type="button">Now</button>
+    </div>
     <div class="grid2">
       <div><label for="sbp">SBP ∨</label><input id="sbp" type="number" inputmode="numeric" placeholder="120"></div>
       <div><label for="dbp">DBP ∧</label><input id="dbp" type="number" inputmode="numeric" placeholder="80"></div>
@@ -95,8 +100,8 @@
     <input id="mapOverride" type="number" inputmode="numeric" placeholder="Auto from BP">
     <div class="calc" id="calcBox">MAP: --<br>Shock Index: --</div>
     <div class="actions">
-      <button class="primary" id="addBtn" type="button">Finish reading, next time</button>
-      <button class="secondary" id="sameTimeBtn" type="button">Use last reading time</button>
+      <button class="primary" id="addBtn" type="button">Start next window</button>
+      <button class="secondary" id="sameTimeBtn" type="button">Use last window</button>
       <button class="secondary" id="demoBtn" type="button">Load demo readings</button>
       <button class="secondary" id="undoBtn" type="button">Remove last reading</button>
       <button class="secondary" id="csvBtn" type="button">Export CSV</button>
@@ -104,7 +109,7 @@
       <button class="danger" id="clearBtn" type="button">Clear chart</button>
     </div>
     <div class="timer" id="timerBox">No readings yet. Add a reading to start the interval timer.</div>
-    <p class="hint">Type a vital sign and press Enter to plot it at the current reading time. Add more vitals the same way. Use Finish reading, next time only when moving to the next time column.</p>
+    <p class="hint">Type a vital sign and press Enter to plot it in the current window with the entry time shown above. Different entry times can belong to the same window. Start next window only when moving to the next chart column.</p>
   </section>
 
   <section class="panel chartPanel" aria-label="Trending chart">
@@ -130,7 +135,7 @@
     </div>
     <div class="tableWrap">
       <table id="readingsTable">
-        <thead><tr><th>#</th><th>Time</th><th>SBP</th><th>DBP</th><th>MAP</th><th>HR</th><th>RR</th><th>SpO2</th><th>Temp</th><th>EtCO2</th><th>SI</th></tr></thead>
+        <thead><tr><th>#</th><th>Window</th><th>SBP</th><th>DBP</th><th>MAP</th><th>HR</th><th>RR</th><th>SpO2</th><th>Temp</th><th>EtCO2</th><th>SI</th><th>Entry times</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
@@ -193,6 +198,9 @@
   function makeReading(silent){
     const timeVal = $('readingTime').value;
     const time = timeVal ? new Date(timeVal) : new Date();
+    const entryVal = $('entryTime').value;
+    const entryTime = entryVal ? new Date(entryVal) : new Date();
+    const entryIso = entryTime.toISOString();
     const sbp = num('sbp'), dbp = num('dbp'), hr = num('hr'), rr = num('rr'), spo2 = num('spo2'), etco2 = num('etco2');
     const temp = num('temp'), tempUnit = $('tempUnit').value;
     const mapOverride = num('mapOverride');
@@ -201,9 +209,13 @@
       if(!silent) alert('Enter at least one vital sign.');
       return null;
     }
+    const entryTimes = {};
+    [['sbp',sbp],['dbp',dbp],['hr',hr],['rr',rr],['spo2',spo2],['etco2',etco2],['temp',temp],['mapOverride',mapOverride]].forEach(pair=>{
+      if(pair[1] !== null) entryTimes[pair[0]] = entryIso;
+    });
     const r = {
       time: time.toISOString(), sbp, dbp, hr, rr, spo2, etco2,
-      temp, tempUnit, tempPlot: temp, mapOverride,
+      temp, tempUnit, tempPlot: temp, mapOverride, entryTimes,
       map: c.map, si: c.si, siPlot: c.si === null ? null : c.si*100
     };
     recalcDerived(r);
@@ -219,8 +231,12 @@
     r.siPlot = r.si === null ? null : r.si*100;
   }
   function mergeReading(existing, incoming){
+    existing.entryTimes = existing.entryTimes || {};
     ['sbp','dbp','hr','rr','spo2','etco2','temp','mapOverride'].forEach(k=>{
-      if(incoming[k] !== null && incoming[k] !== undefined) existing[k] = incoming[k];
+      if(incoming[k] !== null && incoming[k] !== undefined){
+        existing[k] = incoming[k];
+        if(incoming.entryTimes && incoming.entryTimes[k]) existing.entryTimes[k] = incoming.entryTimes[k];
+      }
     });
     if(incoming.temp !== null){ existing.tempUnit = incoming.tempUnit; }
     recalcDerived(existing);
@@ -251,6 +267,7 @@
       $('readingTime').value = localInputValue(new Date(final.time));
     }
     ['sbp','dbp','hr','rr','spo2','etco2','temp','mapOverride'].forEach(id=>$(id).value='');
+    $('entryTime').value = localInputValue(new Date());
     updateCalc();
     $(advanceAfter ? 'sbp' : firstMissingField(final)).focus();
     const wrap = $('chartWrap'); wrap.scrollLeft = wrap.scrollWidth;
@@ -338,13 +355,18 @@
     if(v === null || v === undefined) return '';
     return esc(v) + (suffix || '');
   }
+  function entrySummary(r){
+    const labels = {sbp:'SBP', dbp:'DBP', hr:'HR', rr:'RR', spo2:'SpO2', etco2:'EtCO2', temp:'Temp', mapOverride:'MAP'};
+    const et = r.entryTimes || {};
+    return Object.keys(labels).filter(k=>et[k]).map(k=>labels[k]+' '+new Date(et[k]).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', hour12:false})).join(', ');
+  }
   function renderTable(){
     const tbody = document.querySelector('#readingsTable tbody');
     tbody.innerHTML = readings.map((r,i)=>{
       const d = new Date(r.time);
       const temp = r.temp === null ? '' : r.temp + ' °' + r.tempUnit;
       const si = r.si === null ? '' : r.si.toFixed(2);
-      return '<tr><td>'+(i+1)+'</td><td>'+esc(fmtTime(d))+'</td><td>'+cell(r.sbp)+'</td><td>'+cell(r.dbp)+'</td><td>'+cell(r.map)+'</td><td>'+cell(r.hr)+'</td><td>'+cell(r.rr)+'</td><td>'+cell(r.spo2)+'</td><td>'+esc(temp)+'</td><td>'+cell(r.etco2)+'</td><td>'+esc(si)+'</td></tr>';
+      return '<tr><td>'+(i+1)+'</td><td>'+esc(fmtTime(d))+'</td><td>'+cell(r.sbp)+'</td><td>'+cell(r.dbp)+'</td><td>'+cell(r.map)+'</td><td>'+cell(r.hr)+'</td><td>'+cell(r.rr)+'</td><td>'+cell(r.spo2)+'</td><td>'+esc(temp)+'</td><td>'+cell(r.etco2)+'</td><td>'+esc(si)+'</td><td>'+esc(entrySummary(r))+'</td></tr>';
     }).join('');
   }
   function updateTimer(){
@@ -365,8 +387,11 @@
     warn.dataset.dueKey = dueKey;
   }
   function exportCsv(){
-    const head = ['time','sbp','dbp','map','hr','rr','spo2','temp','temp_unit','etco2','shock_index'];
-    const lines = [head.join(',')].concat(readings.map(r=>[r.time,r.sbp,r.dbp,r.map,r.hr,r.rr,r.spo2,r.temp,r.tempUnit,r.etco2,r.si===null?'':r.si.toFixed(2)].map(v=>v===null||v===undefined?'':v).join(',')));
+    const head = ['window_time','sbp','sbp_time','dbp','dbp_time','map','hr','hr_time','rr','rr_time','spo2','spo2_time','temp','temp_unit','temp_time','etco2','etco2_time','shock_index'];
+    const lines = [head.join(',')].concat(readings.map(r=>{
+      const et = r.entryTimes || {};
+      return [r.time,r.sbp,et.sbp||'',r.dbp,et.dbp||'',r.map,r.hr,et.hr||'',r.rr,et.rr||'',r.spo2,et.spo2||'',r.temp,r.tempUnit,et.temp||'',r.etco2,et.etco2||'',r.si===null?'':r.si.toFixed(2)].map(v=>v===null||v===undefined?'':v).join(',');
+    }));
     const blob = new Blob([lines.join('\n')], {type:'text/csv'});
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vitals-trending.csv'; a.click(); URL.revokeObjectURL(a.href);
   }
@@ -378,7 +403,9 @@
     readings = demo.map((d,i)=>{
       const t = new Date(base.getTime() + i*20*60000);
       const map = Math.round(d[1] + (d[0]-d[1])/3); const si = d[2]/d[0];
-      return {time:t.toISOString(), sbp:d[0], dbp:d[1], hr:d[2], rr:d[3], spo2:d[4], temp:d[5], tempUnit:'F', tempPlot:d[5], etco2:d[6], map, si, siPlot:si*100};
+      const entryTimes = {};
+      ['sbp','dbp','hr','rr','spo2','temp','etco2'].forEach((k,j)=>{ entryTimes[k] = new Date(t.getTime() + j*60000).toISOString(); });
+      return {time:t.toISOString(), sbp:d[0], dbp:d[1], hr:d[2], rr:d[3], spo2:d[4], temp:d[5], tempUnit:'F', tempPlot:d[5], etco2:d[6], map, si, siPlot:si*100, entryTimes};
     });
     save(); render();
     const wrap = $('chartWrap'); wrap.scrollLeft = wrap.scrollWidth;
@@ -386,7 +413,14 @@
   ['sbp','dbp','hr','mapOverride'].forEach(id=>$(id).addEventListener('input', updateCalc));
   $('intervalPreset').addEventListener('change', ()=>{ if($('intervalPreset').value !== 'custom'){ $('intervalCustom').value = $('intervalPreset').value; } updateTimer(); });
   $('intervalCustom').addEventListener('input', updateTimer);
-  $('addBtn').addEventListener('click', ()=>{ commitEnteredVitals(true, false); });
+  $('addBtn').addEventListener('click', ()=>{
+    const committed = commitEnteredVitals(false, true);
+    const base = committed ? new Date(committed.time) : ($('readingTime').value ? new Date($('readingTime').value) : new Date());
+    $('readingTime').value = localInputValue(new Date(base.getTime() + intervalMinutes()*60000));
+    $('entryTime').value = localInputValue(new Date());
+    $('sbp').focus();
+  });
+  $('entryNowBtn').addEventListener('click', ()=>{ $('entryTime').value = localInputValue(new Date()); });
   $('sameTimeBtn').addEventListener('click', ()=>{
     if(readings.length===0) return;
     const last = readings[readings.length-1];
@@ -425,6 +459,7 @@
   $('warningSnooze').addEventListener('click', ()=>{ snoozeUntil = Date.now() + 5*60000; updateTimer(); });
   $('warningEnter').addEventListener('click', ()=>{ $('readingTime').value = localInputValue(new Date()); $('sbp').focus(); window.scrollTo({top:0, behavior:'smooth'}); });
   $('readingTime').value = localInputValue(new Date());
+  $('entryTime').value = localInputValue(new Date());
   updateCalc();
   render();
   setInterval(updateTimer, 15000);
