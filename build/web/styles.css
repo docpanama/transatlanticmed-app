@@ -305,6 +305,12 @@ select:focus, input:focus, textarea:focus {
   max-width: 100%;
 }
 .message-lead.aitmc-lead { font-size: 1.45rem; line-height: 1.2; }
+.asset-card { margin-top: 10px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; white-space: normal; }
+.asset-card h3 { margin: 0 0 6px; font-size: 1rem; }
+.asset-card img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+.asset-card .asset-source { color: var(--muted); font-size: 0.85rem; margin: 8px 0; }
+.asset-card .asset-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.asset-card a { color: #0b5563; font-weight: 600; }
 .message .who {
   display: block;
   font-size: 0.75rem;

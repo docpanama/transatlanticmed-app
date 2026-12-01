@@ -1,0 +1,547 @@
+{
+  "version": "2026-11-30",
+  "source": "pfc-documentation-checklists-deduped.pdf",
+  "assets": [
+    {
+      "asset_id": "pfc-principles",
+      "title": "Principles of Prolonged Care",
+      "type": "checklist",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        2
+      ],
+      "trigger_topics": [
+        "prolonged care setup",
+        "PFC principles"
+      ],
+      "display_mode": "text",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "pfc-evaluation-rubric",
+      "title": "PFC Evaluation Rubric",
+      "type": "rubric",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        3
+      ],
+      "trigger_topics": [
+        "training evaluation",
+        "capability assessment"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "pfc-casualty-card-v25",
+      "title": "Prolonged Field Care Casualty Card v25",
+      "type": "form",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        4,
+        5
+      ],
+      "trigger_topics": [
+        "documentation",
+        "casualty card",
+        "handover"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "pfc-basic-vitals-chart",
+      "title": "PFC Basic Vitals Chart",
+      "type": "form",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        6
+      ],
+      "trigger_topics": [
+        "vitals",
+        "trending",
+        "flowsheet"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "gcs-rass",
+      "title": "GCS and RASS Reference",
+      "type": "reference",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        7
+      ],
+      "trigger_topics": [
+        "GCS",
+        "RASS",
+        "sedation",
+        "neurologic assessment"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "patient-tracking-grid",
+      "title": "Patient Tracking Grid",
+      "type": "form",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        8
+      ],
+      "trigger_topics": [
+        "multiple casualties",
+        "tracking",
+        "triage"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "care-plan-12h",
+      "title": "12 Hour Care Plan",
+      "type": "form",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        9
+      ],
+      "trigger_topics": [
+        "12 hour care",
+        "nursing care",
+        "care plan"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "care-plan-24h",
+      "title": "24 Hour Care Plan",
+      "type": "form",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        10,
+        11
+      ],
+      "trigger_topics": [
+        "24 hour care",
+        "nursing care",
+        "care plan"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "telemedicine-consult-guide",
+      "title": "Telemedical Consultation Guide",
+      "type": "checklist",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        12,
+        13
+      ],
+      "trigger_topics": [
+        "telemedicine",
+        "consult",
+        "handover"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "save2-vent",
+      "title": "SAVE2 Vent Setup, Troubleshooting and Management",
+      "type": "checklist",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        14
+      ],
+      "trigger_topics": [
+        "SAVe II",
+        "ventilator",
+        "DOPERS",
+        "airway nursing"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "pfc-capabilities-10",
+      "title": "10 Essential PFC Capabilities",
+      "type": "reference",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        15
+      ],
+      "trigger_topics": [
+        "PFC capabilities",
+        "planning"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "capnography-waveforms",
+      "title": "Capnography Waveforms Quick Reference",
+      "type": "diagram",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        16,
+        17
+      ],
+      "trigger_topics": [
+        "capnography",
+        "EtCO2",
+        "waveform"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "tbi-summary-id63",
+      "title": "TBI Management Summary Table, CPG ID63",
+      "type": "table",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        18,
+        19
+      ],
+      "trigger_topics": [
+        "TBI",
+        "head injury"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "burn-summary-id57",
+      "title": "Burn Wound Management Summary Table, CPG ID57",
+      "type": "table",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        20,
+        21
+      ],
+      "trigger_topics": [
+        "burns",
+        "burn wound"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "crush-summary-id58",
+      "title": "Crush Injury Monitoring and Management, CPG ID58",
+      "type": "table",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        22,
+        23
+      ],
+      "trigger_topics": [
+        "crush syndrome",
+        "extrication"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "vent-zoll-emv",
+      "title": "ZOLL EMV+ Ventilator Appendix, CPG ID92",
+      "type": "checklist",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        24
+      ],
+      "trigger_topics": [
+        "ZOLL EMV",
+        "ventilator"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "vent-hamilton-t1",
+      "title": "Hamilton T1 Ventilator Appendix, CPG ID92",
+      "type": "checklist",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        25,
+        26,
+        27
+      ],
+      "trigger_topics": [
+        "Hamilton T1",
+        "ventilator"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "hemoglobin-color-scale",
+      "title": "Hemoglobin Color Scale",
+      "type": "diagram",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        28
+      ],
+      "trigger_topics": [
+        "hemoglobin",
+        "anemia",
+        "blood loss"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "procedural-sedation-checklist",
+      "title": "Procedural Sedation Checklist",
+      "type": "checklist",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        29,
+        30
+      ],
+      "trigger_topics": [
+        "procedural sedation",
+        "sedation checklist"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "austere-surgical-checklist",
+      "title": "Austere Surgical Procedure Checklist",
+      "type": "checklist",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        31,
+        32
+      ],
+      "trigger_topics": [
+        "surgery",
+        "austere surgical procedure"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "surgery-anesthesia-prep",
+      "title": "Patient Preparation for Surgery and Anesthesia",
+      "type": "checklist",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        33
+      ],
+      "trigger_topics": [
+        "surgery preparation",
+        "anesthesia"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "circle-of-awareness",
+      "title": "Circle of Awareness Sedation Reference",
+      "type": "diagram",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        34
+      ],
+      "trigger_topics": [
+        "sedation level",
+        "infusion rate"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "amputation-guide",
+      "title": "Amputation Guide",
+      "type": "procedure",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        35
+      ],
+      "trigger_topics": [
+        "amputation"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "wound-debridement",
+      "title": "Wound Debridement Guide",
+      "type": "procedure",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        36
+      ],
+      "trigger_topics": [
+        "debridement",
+        "wound care"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "delayed-primary-closure",
+      "title": "Delayed Primary Closure Guide",
+      "type": "procedure",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        37
+      ],
+      "trigger_topics": [
+        "delayed primary closure",
+        "wound closure"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "decreased-map-sedation",
+      "title": "Decreased MAP Due to Sedation",
+      "type": "algorithm",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        38
+      ],
+      "trigger_topics": [
+        "hypotension",
+        "sedation",
+        "MAP"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "surgical-equipment",
+      "title": "Required Surgical Equipment",
+      "type": "table",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        39
+      ],
+      "trigger_topics": [
+        "surgical equipment",
+        "instrument list"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "useful-medications",
+      "title": "Useful Medications Table",
+      "type": "table",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        40
+      ],
+      "trigger_topics": [
+        "medications",
+        "drug doses"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "postop-orders",
+      "title": "Postoperative Orders Form",
+      "type": "form",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        41,
+        42
+      ],
+      "trigger_topics": [
+        "postoperative orders",
+        "diagnostic studies"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "analgesia-sedation-orders",
+      "title": "Analgesia and Sedation Orders",
+      "type": "form",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        43
+      ],
+      "trigger_topics": [
+        "analgesia",
+        "sedation",
+        "RASS"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "prophylactic-medications",
+      "title": "Prophylactic Medications Orders",
+      "type": "form",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        44
+      ],
+      "trigger_topics": [
+        "prophylaxis",
+        "calcium",
+        "seizure prophylaxis"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "mtf-handover",
+      "title": "PFC MTF Handover Sheet",
+      "type": "form",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        45
+      ],
+      "trigger_topics": [
+        "handover",
+        "MTF",
+        "evacuation"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "malaria-protocol",
+      "title": "Malaria Treatment Protocol",
+      "type": "protocol",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        46
+      ],
+      "trigger_topics": [
+        "malaria",
+        "fever"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    },
+    {
+      "asset_id": "improvised-field-medicine-list",
+      "title": "Improvised Field Medicine List",
+      "type": "checklist",
+      "source_document": "Prolonged Care Documentation and Checklists, deduped consolidated packet",
+      "source_pages": [
+        51,
+        52,
+        53,
+        54
+      ],
+      "trigger_topics": [
+        "improvised medicine",
+        "stockpile",
+        "supplies"
+      ],
+      "display_mode": "image",
+      "status": "indexed_not_yet_hosted"
+    }
+  ]
+}

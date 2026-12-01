@@ -27,6 +27,7 @@ const { stripStateBlock } = require('./lib/stateblock');
 const { TELEMED_ROLE } = require('./lib/telemed');
 const { parseDd689Block, stripDd689Block, generateDd689 } = require('./lib/dd689');
 const { parseVitalsBlock, stripVitalsBlock } = require('./lib/vitals');
+const { parseAssetMarkers } = require('./lib/assets');
 
 const app = express();
 
@@ -315,6 +316,12 @@ app.post('/api/chat', async (req, res) => {
   // retains its own state record across turns. Sim mode only — the
   // block does not exist in clinical decision support.
   let displayReply = session.scenario ? stripStateBlock(reply) : reply;
+  let assets = [];
+  if (session.tool === 'role1') {
+    const parsedAssets = parseAssetMarkers(displayReply);
+    displayReply = parsedAssets.text;
+    assets = parsedAssets.assets;
+  }
   let dd689 = null;
   let vitalsRequest = false;
   if (session.tool === 'aitmc') {
@@ -323,7 +330,7 @@ app.post('/api/chat', async (req, res) => {
     dd689 = parseDd689Block(displayReply);
     if (dd689) displayReply = stripDd689Block(displayReply);
   }
-  res.json({ reply: displayReply, aar_pending: aarPending, dd689, vitals_request: vitalsRequest });
+  res.json({ reply: displayReply, aar_pending: aarPending, dd689, vitals_request: vitalsRequest, assets });
 });
 
 app.post('/api/dd689/generate', async (req, res) => {

@@ -22,6 +22,7 @@ const { parseAarBlock, stripAarBlock, scrubPii, normalizeExperience, requestAar 
 const { evaluateAarGate } = require('../lib/aar-gate');
 const { stripStateBlock } = require('../lib/stateblock');
 const { TELEMED_ROLE } = require('../lib/telemed');
+const { parseAssetMarkers } = require('../lib/assets');
 
 let passed = 0;
 function check(name, fn) {
@@ -339,6 +340,14 @@ check('AAR gate accepts mature Role1 S1 completion', () => {
   assert.strictEqual(gate.met, true, JSON.stringify(gate));
   assert.strictEqual(gate.learnerTurns, 8);
   assert.ok(gate.markerCount >= 4);
+});
+
+check('asset marker parser strips valid markers and ignores invalid IDs', () => {
+  const parsed = parseAssetMarkers('Check the vent.\n[[ASSET:save2-vent]]\n[[ASSET:not-real]]');
+  assert.strictEqual(parsed.text, 'Check the vent.');
+  assert.strictEqual(parsed.assets.length, 1);
+  assert.strictEqual(parsed.assets[0].asset_id, 'save2-vent');
+  assert.strictEqual(parsed.assets[0].image_url, 'assets/role1-assets/save2-vent.jpg');
 });
 
 (async () => {

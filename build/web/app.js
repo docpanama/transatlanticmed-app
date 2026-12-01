@@ -524,7 +524,7 @@
     restoringCdt = true;
     stored.messages.forEach(function (m) {
       var lead = (tool === "aitmc" && m.lead === "AI-TMC MODE.") ? "AI-TMC MODE WITH DD689 GENERATOR." : (m.lead || undefined);
-      addMessage(m.role, m.text, m.who, lead);
+      addMessage(m.role, m.text, m.who, lead, m.assets);
     });
     restoringCdt = false;
     if (expired) {
@@ -602,7 +602,44 @@
   // output is rendered as plain text. CSS white-space: pre-wrap preserves
   // its line breaks. The optional lead is rendered bold ahead of the text
   // (used for the CDT mode label), separated by a single space.
-  function addMessage(role, text, who, lead) {
+  function addAssetCards(li, assets) {
+    if (!Array.isArray(assets)) return;
+    assets.forEach(function (asset) {
+      if (!asset || !asset.image_url || !asset.pdf_url) return;
+      var card = document.createElement("div");
+      card.className = "asset-card";
+      var title = document.createElement("h3");
+      title.textContent = asset.title || "Reference asset";
+      card.appendChild(title);
+      var img = document.createElement("img");
+      img.src = asset.image_url;
+      img.alt = asset.title || "Reference asset";
+      img.loading = "lazy";
+      card.appendChild(img);
+      var source = document.createElement("p");
+      source.className = "asset-source";
+      source.textContent = (asset.source_document || "Role1 reference") + (asset.source_pages ? ", page " + asset.source_pages.join(", ") : "");
+      card.appendChild(source);
+      var actions = document.createElement("div");
+      actions.className = "asset-actions";
+      var openPdf = document.createElement("a");
+      openPdf.href = asset.pdf_url;
+      openPdf.target = "_blank";
+      openPdf.rel = "noopener";
+      openPdf.textContent = "Open full asset";
+      actions.appendChild(openPdf);
+      var openImage = document.createElement("a");
+      openImage.href = asset.image_url;
+      openImage.target = "_blank";
+      openImage.rel = "noopener";
+      openImage.textContent = "Open image";
+      actions.appendChild(openImage);
+      card.appendChild(actions);
+      li.appendChild(card);
+    });
+  }
+
+  function addMessage(role, text, who, lead, assets) {
     var whoText = who || (role === "user" ? "You" : toolName(state.tool));
     var li = document.createElement("li");
     li.className = "message " + role;
@@ -621,11 +658,12 @@
       body.textContent = text;
     }
     li.appendChild(body);
+    addAssetCards(li, assets);
     $("messages").appendChild(li);
     li.scrollIntoView({ block: "nearest" });
     // Persist CDT chats (not scenarios, not restores, not ended sessions).
     if (!restoringCdt && state.selectedScenarioId === null && state.sessionId && !state.sessionEnded) {
-      cdtTranscript.push({ role: role, text: text, who: whoText, lead: lead || null });
+      cdtTranscript.push({ role: role, text: text, who: whoText, lead: lead || null, assets: assets || null });
       saveCdtSession(state.tool, state.sessionId, cdtTranscript);
     }
     return li;
@@ -660,7 +698,7 @@
       // drop the reply rather than showing it in the wrong conversation.
       if (state.sessionId !== sendSessionId) return;
       if (data && typeof data.reply === "string" && data.reply) {
-        addMessage("model", data.reply, toolName(state.tool));
+        addMessage("model", data.reply, toolName(state.tool), null, data.assets);
       } else {
         addMessage("system", "No reply was returned. Please try sending your message again.");
       }
