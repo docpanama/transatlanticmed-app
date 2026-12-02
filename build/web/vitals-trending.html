@@ -55,6 +55,8 @@
   th{background:#f1f5f9}
   .tableWrap{overflow:auto}
   footer{padding:0 14px 18px;color:var(--muted);font-size:12px}
+  .footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .footer-brand img{height:36px;width:auto}
   @media (max-width:900px){main{grid-template-columns:1fr}.entry{position:static;max-height:none}}
   @media print{header,.entry,.actions,.warning,footer{display:none}main{display:block;padding:0}.chartPanel{border:0;box-shadow:none}.chartWrap{overflow:visible}}
 </style>
@@ -126,7 +128,10 @@
     </div>
   </section>
 </main>
-<footer>Educational use only. Data stays in this browser tab unless exported or printed.</footer>
+<footer>
+  <div class="footer-brand"><span>Brought to you by</span><img src="assets/transatlantic-medical-logo-full.png" alt="Transatlantic Medical"></div>
+  Educational use only. Data stays in this browser tab unless exported or printed.
+</footer>
 <script>
 (function(){
   const $ = id => document.getElementById(id);
