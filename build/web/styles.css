@@ -176,6 +176,21 @@ p.lede { color: var(--muted); margin: 0 0 16px; }
 .tool-card .links { font-size: 0.9rem; margin-bottom: 12px; }
 .tool-card .links a { display: block; margin: 2px 0; }
 
+/* ---- Field documentation tools shelf ---- */
+.field-tools { margin-top: 24px; }
+.field-tools h2 { text-align: center; font-size: 1.8rem; margin: 8px 0 16px; }
+.field-tool-card { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: center; }
+.field-tool-thumb { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.field-tool-card h3 { font-size: 1.6rem; margin: 2px 0 8px; }
+.field-tool-card p { margin: 0 0 12px; }
+.field-tool-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.field-tool-actions a.btn { text-decoration: none; font-weight: 700; }
+@media (min-width: 760px) {
+  .field-tool-card { grid-template-columns: 320px 1fr; }
+}
+.trending-link { margin: 0 0 16px; }
+.trending-link a { font-weight: 700; }
+
 .guides-list { list-style: none; padding: 0; margin: 0; }
 #guides { scroll-margin-top: 12px; }
 #guides.guides-flash { outline: 2px solid var(--accent-2); outline-offset: 2px; }

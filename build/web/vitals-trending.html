@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vital Signs Trending POC | Transatlantic Medical</title>
+<title>Vital Signs Trending | Transatlantic Medical</title>
 <style>
   :root{
     --bg:#f4f6f8; --panel:#ffffff; --ink:#17202a; --muted:#64748b; --line:#cbd5e1;
@@ -15,6 +15,10 @@
   header{background:#0b2f4a;color:white;padding:14px 18px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
   header h1{font-size:20px;margin:0;font-weight:700}
   header p{margin:3px 0 0;color:#cbd5e1;font-size:13px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-logo{width:56px;height:56px;object-fit:contain}
+  .header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .home-link{color:#e0f2fe;font-size:13px;font-weight:700}
   .badge{border:1px solid #7dd3fc;color:#e0f2fe;border-radius:999px;padding:5px 10px;font-size:12px;white-space:nowrap}
   main{display:grid;grid-template-columns:320px minmax(0,1fr);gap:14px;padding:14px;align-items:start}
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 4px rgba(15,23,42,.06)}
@@ -57,11 +61,17 @@
 </head>
 <body>
 <header>
-  <div>
-    <h1>Vital Signs Trending POC</h1>
-    <p>Digital proof of concept based on the Prolonged Field Care Casualty Card v25 trending grid.</p>
+  <div class="brand">
+    <img class="brand-logo" src="assets/transatlantic-medical-mark.png" alt="Transatlantic Medical">
+    <div>
+      <h1>Vital Signs Trending</h1>
+      <p>Based on the Prolonged Field Care Casualty Card v25 trending grid.</p>
+    </div>
   </div>
-  <div class="badge">Local browser only. No patient identifiers.</div>
+  <div class="header-actions">
+    <a class="home-link" href="index.html">Home</a>
+    <div class="badge">Local browser only. No patient identifiers.</div>
+  </div>
 </header>
 <main>
   <section class="panel entry" aria-label="Vital signs entry">
@@ -116,7 +126,7 @@
     </div>
   </section>
 </main>
-<footer>Proof of concept for layout and interaction testing. Educational use only. Data stays in this browser tab unless exported or printed.</footer>
+<footer>Educational use only. Data stays in this browser tab unless exported or printed.</footer>
 <script>
 (function(){
   const $ = id => document.getElementById(id);
