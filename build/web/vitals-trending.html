@@ -70,11 +70,6 @@
       <div class="stopwatch">Total time elapsed<strong id="totalElapsed">00:00:00</strong></div>
       <div class="stopwatch">Time since last plot<strong id="sinceLastPlot">00:00:00</strong></div>
     </div>
-    <label for="readingTime">Day / hour / minute</label>
-    <div class="grid2">
-      <input id="readingTime" type="datetime-local">
-      <button class="secondary" id="nowBtn" type="button">Now</button>
-    </div>
     <div class="grid2">
       <div><label for="sbp">SBP ∨</label><input id="sbp" type="number" inputmode="numeric"></div>
       <div><label for="dbp">DBP ∧</label><input id="dbp" type="number" inputmode="numeric"></div>
@@ -96,7 +91,7 @@
       <button class="secondary" id="printBtn" type="button">Print chart</button>
       <button class="danger" id="clearBtn" type="button">Clear chart</button>
     </div>
-    <p class="hint">Enter the vital signs you have, set the day / hour / minute, then press PLOT THESE VITALS. Blank fields are not plotted. Each plot creates a new column, and trend lines advance only when a new value for that vital sign is plotted.</p>
+    <p class="hint">Enter the vital signs you have, then press PLOT THESE VITALS. The current day / hour / minute is stamped on the chart automatically. Blank fields are not plotted. Each plot creates a new column, and trend lines advance only when a new value for that vital sign is plotted.</p>
     <p class="howto"><a href="vitals-trending-how-to.html" target="_blank" rel="noopener">How to use this chart</a></p>
   </section>
 
@@ -166,12 +161,18 @@
     return {map, si};
   }
   function updateCalc(){
-    const c = calcFromInputs();
+    const sbp = num('sbp'), dbp = num('dbp'), hr = num('hr');
+    let c;
+    if(sbp === null && dbp === null && hr === null && readings.length){
+      const last = readings[readings.length-1];
+      c = {map: last.map, si: last.si};
+    } else {
+      c = calcFromInputs();
+    }
     $('calcBox').innerHTML = 'Calculated MAP: ' + (c.map === null ? '--' : c.map) + '<br>Calculated Shock Index: ' + (c.si === null ? '--' : c.si.toFixed(2));
   }
   function makeReading(){
-    const timeVal = $('readingTime').value;
-    const time = timeVal ? new Date(timeVal) : new Date();
+    const time = new Date();
     const sbp = num('sbp'), dbp = num('dbp'), hr = num('hr'), rr = num('rr'), spo2 = num('spo2'), etco2 = num('etco2');
     const temp = num('temp'), tempUnit = $('tempUnit').value;
     const c = calcFromInputs();
@@ -313,7 +314,6 @@
   }
   ['sbp','dbp','hr'].forEach(id=>$(id).addEventListener('input', updateCalc));
   $('addBtn').addEventListener('click', plotVitals);
-  $('nowBtn').addEventListener('click', ()=>{ $('readingTime').value = localInputValue(new Date()); });
   ['sbp','dbp','hr','rr','spo2','etco2','temp'].forEach(id=>{
     $(id).addEventListener('keydown', e=>{
       if(e.key !== 'Enter') return;
@@ -324,7 +324,7 @@
   $('undoBtn').addEventListener('click', ()=>{
     readings.pop();
     if(readings.length===0){ firstPlotAt = null; lastPlotAt = null; }
-    save(); render();
+    save(); render(); updateCalc();
   });
   let clearArmed = false;
   $('clearBtn').addEventListener('click', ()=>{
@@ -336,11 +336,10 @@
     }
     clearArmed = false;
     $('clearBtn').textContent = 'Clear chart';
-    readings=[]; firstPlotAt = null; lastPlotAt = null; save(); render();
+    readings=[]; firstPlotAt = null; lastPlotAt = null; save(); render(); updateCalc();
   });
   $('csvBtn').addEventListener('click', exportCsv);
   $('printBtn').addEventListener('click', ()=>window.print());
-  $('readingTime').value = localInputValue(new Date());
   updateCalc();
   render();
   setInterval(updateStopwatches, 1000);
