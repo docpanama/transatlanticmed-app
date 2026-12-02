@@ -255,10 +255,18 @@
       const x = left + c*colW;
       h += '<line x1="'+x+'" y1="'+top+'" x2="'+x+'" y2="'+(top+(rows.length-1)*rowH)+'" stroke="#94a3b8" stroke-width="0.6"/>';
     }
-    const key = [['BP','(s) Systolic ∨','(d) Diastolic ∧'],['Temp / SpO2','(t) F-Temp X','(2) SpO2 ◇'],['Pulse','(p) Pulse •',''],['MAP','(m) MAP △',''],['Shock Index','SI = HR / Sys',''],['EtCO2 / C-Temp','(e) EtCO2 ▪','(t) C-Temp X'],['Resp','(r) Resp ○','']];
-    let ky = top + 4;
-    h += '<text x="8" y="'+ky+'" font-size="11" font-weight="700">Charting Key</text>';
-    key.forEach(k=>{ ky += 15; h += '<text x="8" y="'+ky+'" font-size="10" fill="#334155">'+esc(k[0])+'</text>'; if(k[1]){ky+=12; h+='<text x="8" y="'+ky+'" font-size="10" fill="#475569">'+esc(k[1])+'</text>';} if(k[2]){ky+=12; h+='<text x="8" y="'+ky+'" font-size="10" fill="#475569">'+esc(k[2])+'</text>';} });
+    const keyItems = [
+      ['∨','SBP', series[0].color],['∧','DBP', series[1].color],['•','Pulse', series[2].color],
+      ['○','Resp', series[3].color],['◇','SpO2', series[4].color],['X','Temp', series[5].color],
+      ['▪','EtCO2', series[6].color],['△','MAP', series[7].color],['SI','Shock Index', series[8].color]
+    ];
+    let ky = top + 6;
+    h += '<text x="8" y="'+ky+'" font-size="12" font-weight="700">Charting Key</text>';
+    keyItems.forEach(k=>{
+      ky += 21;
+      h += '<text x="10" y="'+ky+'" font-size="'+(k[0].length>1?10:15)+'" font-weight="700" fill="'+k[2]+'">'+esc(k[0])+'</text>';
+      h += '<text x="32" y="'+ky+'" font-size="12" fill="#334155">'+esc(k[1])+'</text>';
+    });
     readings.forEach((r, idx)=>{
       const x = left + idx*colW + colW/2;
       const d = new Date(r.time);
