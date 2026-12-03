@@ -203,7 +203,7 @@
       </span>
     </div>
 
-    <div class="card">
+    <div class="card" id="chat-card">
       <ul id="messages" aria-live="polite"></ul>
       <div id="typing" class="typing hidden">Working&hellip;</div>
 
@@ -304,6 +304,7 @@
         </div>
         <p id="dd689-provider-note" class="approval-message hidden">Provider Now: this generates a draft marked pending provider signature.</p>
         <button type="button" id="dd689-generate-btn">Create PDF</button>
+        <p id="dd689-error" class="status error hidden" role="alert"></p>
         <p id="dd689-download" class="hidden"><a id="dd689-download-link" href="#" download>Download DD689 PDF</a> <button type="button" class="secondary" id="dd689-share-btn">Share PDF</button></p>
       </div>
 
@@ -333,7 +334,7 @@
 
 <script src="config.js"></script>
 <script src="vendor/pdf-lib.min.js"></script>
-<script src="app.js?v=20261202feedback2"></script>
+<script src="app.js?v=20261202feedback3"></script>
 <script data-goatcounter="https://transatlanticmed.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
