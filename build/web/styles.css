@@ -26,10 +26,11 @@ body {
   line-height: 1.5;
   color: var(--ink);
   background-color: var(--bg);
-  background-image: url(assets/bg-texture.jpg);
-  background-size: cover;
-  background-attachment: fixed;
-  background-position: center;
+  background-image: radial-gradient(ellipse at 50% 42%, rgba(250,248,245,.58), rgba(250,248,245,.18) 55%, rgba(250,248,245,0) 78%), url(assets/bg-chart.jpg);
+  background-size: 100% 100%, 1800px auto;
+  background-repeat: no-repeat, repeat;
+  background-attachment: fixed, scroll;
+  background-position: center, center top;
 }
 
 h1, h2, h3 {
