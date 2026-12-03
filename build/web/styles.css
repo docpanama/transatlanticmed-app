@@ -192,7 +192,7 @@ p.lede { color: var(--muted); margin: 0 0 16px; }
 .field-tool-card h3 { font-size: 1.6rem; margin: 2px 0 8px; }
 .field-tool-card p { margin: 0 0 12px; }
 .field-tool-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.field-tool-actions a.btn { text-decoration: none; font-weight: 700; }
+.field-tool-actions a.btn, .field-tool-actions a.btn:visited { color: #fff; text-decoration: none; font-weight: 700; }
 @media (min-width: 760px) {
   .field-tool-card { grid-template-columns: 320px 1fr; }
 }
