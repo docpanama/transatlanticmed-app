@@ -399,3 +399,7 @@ footer.site-footer {
   color: var(--muted);
   font-size: 0.85rem;
 }
+footer.site-footer #status {
+  text-align: center;
+  margin: 6px auto 0;
+}
