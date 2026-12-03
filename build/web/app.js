@@ -37,7 +37,8 @@
     dd689Payload: null,
     dd689EncounterId: null,
     dd689PdfFile: null,
-    dd689Standalone: false
+    dd689Standalone: false,
+    pendingStandaloneDd689: false
   };
 
   // ---- DOM helpers ----
@@ -235,6 +236,14 @@
     });
   });
 
+  document.querySelectorAll("[data-dd689]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.pendingStandaloneDd689 = true;
+      var aitmcBtn = document.querySelector('[data-cdt="aitmc"]');
+      if (aitmcBtn) aitmcBtn.click();
+    });
+  });
+
   document.querySelectorAll("[data-train]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       state.tool = btn.getAttribute("data-train");
@@ -394,6 +403,7 @@
       state.aarDone = false;
       openChat(data);
     } catch (e) {
+      state.pendingStandaloneDd689 = false;
       var msg = errorMessage(e, "starting the session");
       showError($("start-error"), msg);
       // The red "use now" button starts from the picker, where the
@@ -538,6 +548,7 @@
       setChatEnabled(true);
     }
     goToView("chat");
+    maybeOpenPendingDd689();
   }
 
   // ---- Chat ----
@@ -596,6 +607,7 @@
     if (!sessionData.vignette && !sessionData.greeting) {
       addMessage("system", "Session started. Describe the situation or ask your question.");
     }
+    maybeOpenPendingDd689();
   }
 
   // All message text is added via textContent (never innerHTML), so model
@@ -770,6 +782,13 @@
     var bytes = new Uint8Array(8);
     crypto.getRandomValues(bytes);
     return Array.from(bytes, function (b) { return alphabet[b % alphabet.length]; }).join("");
+  }
+
+  function maybeOpenPendingDd689() {
+    if (!state.pendingStandaloneDd689 || state.tool !== "aitmc") return;
+    state.pendingStandaloneDd689 = false;
+    var btn = $("dd689-standalone-open-btn");
+    if (btn) btn.click();
   }
 
   function updateDd689StandaloneVisibility() {
@@ -1193,7 +1212,10 @@
   // training screen (scenario picker). ----
   try {
     var deepTool = new URLSearchParams(window.location.search).get("tool");
-    if (deepTool === "role1" || deepTool === "foxtwo" || deepTool === "aitmc") {
+    if (deepTool === "dd689") {
+      var dd689Btn = document.querySelector("[data-dd689]");
+      if (dd689Btn) dd689Btn.click();
+    } else if (deepTool === "role1" || deepTool === "foxtwo" || deepTool === "aitmc") {
       var deepBtn = deepTool === "aitmc"
         ? document.querySelector('[data-cdt="aitmc"]')
         : document.querySelector('[data-train="' + deepTool + '"]');

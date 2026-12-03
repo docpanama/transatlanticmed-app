@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CCT_EDGE / PFC_EDGE Privacy Policy</title>
+<title>Transatlantic Medical Privacy Policy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
@@ -26,40 +26,42 @@ footer a{color:#0b5563}
 </head>
 <body>
 <main>
-<h1>CCT_EDGE / PFC_EDGE Privacy Policy</h1>
-<p class="lede">Last updated: November 9, 2026</p>
+<h1>Transatlantic Medical Privacy Policy</h1>
+<p class="lede">Last updated: December 2, 2026</p>
 
 <h2>Overview</h2>
-<p>This application does not collect, store, transmit, or process any personally identifiable information (PII). No user accounts, registration, or login is required. Scenario content stays on the server and is never sent to your browser.</p>
+<p>Transatlantic Medical provides Role1, FoxTwo, AI-TMC, the DD689 generator, and the Vital Signs Trending sheet. No user account, registration, or login is required. Do not enter patient-identifiable information in an AI chat.</p>
+<p>The tools handle data differently. AI chat tools send the text you enter to the Transatlantic Medical service so a response can be generated. The DD689 PDF and the Vital Signs Trending sheet run in your browser.</p>
 
-<h2>Data We Do Not Collect</h2>
-<p>We do not collect names, email addresses, IP addresses, device identifiers, cookies, usage analytics, or any other information that could identify an individual user.</p>
-
-<h2>Data Processing</h2>
-<p>Input submitted to this application is processed transiently to generate a report and is not retained after the session ends. No input or output data is logged, stored, or shared with third parties for any purpose other than generating the requested output.</p>
-
-<h2>Third-Party Services</h2>
-<p>This application relies on the following third-party services:</p>
+<h2>What stays in your browser</h2>
 <ul>
-<li><strong>Render</strong> &mdash; Application hosting. Render may collect server-level operational data (e.g., request logs) as part of infrastructure operation. See Render&rsquo;s Privacy Policy.</li>
-<li><strong>OpenAI</strong> &mdash; AI model inference (model gpt-5.4). Input submitted to this application is processed by OpenAI&rsquo;s API to generate output. OpenAI&rsquo;s data handling practices govern that processing. See OpenAI&rsquo;s Privacy Policy.</li>
+<li><strong>Clinical decision chats:</strong> Role1, FoxTwo, and AI-TMC decision-support chats may keep the current transcript in browser session storage so the chat can resume in the same tab. Session storage is cleared when the tab closes.</li>
+<li><strong>DD689:</strong> the DD689 PDF is generated in your browser. Patient label, signature, and form entries used to create the PDF are not sent to the AI service by the DD689 generator.</li>
+<li><strong>Vital Signs Trending:</strong> entered vital signs stay in the browser page. Printing and CSV export happen from your browser.</li>
 </ul>
-<p>Neither service receives data from this application beyond what is technically necessary for request handling.</p>
 
-<h2>Cookies</h2>
-<p>This application does not use cookies or similar tracking technologies.</p>
+<h2>What is sent to the AI service</h2>
+<ul>
+<li><strong>Role1 and FoxTwo:</strong> chat text, selected tool, scenario selection, and training start information are sent to the Transatlantic Medical proxy on Render and processed through OpenAI's API to generate the response. Scenario answer keys and hidden scenario state stay on the server and are not sent to your browser.</li>
+<li><strong>AI-TMC:</strong> chat text and entered sick call findings are sent to the Transatlantic Medical proxy on Render and processed through OpenAI's API to generate the response. Do not enter patient names, DoD ID numbers, or other patient identifiers in the chat.</li>
+<li><strong>After-action reports:</strong> when a training AAR is approved for download, the AAR text, scenario identifier and title, certification level, and experience level are sent to the AAR service on Render to create the downloadable document.</li>
+</ul>
 
-<h2>Children&rsquo;s Privacy</h2>
-<p>This application does not target or knowingly interact with children under 13.</p>
+<h2>Hosting, logs, and page counts</h2>
+<p>The website is served by GitHub Pages. The AI proxy and AAR service run on Render. Render and GitHub may process ordinary operational data, such as request logs, as part of hosting the site and services.</p>
+<p>The site uses GoatCounter to count pageviews. Transatlantic Medical uses those counts to understand which pages are being opened. The site does not use advertising cookies.</p>
 
-<h2>GDPR (European Economic Area Users)</h2>
-<p>This application does not collect personal data as defined under the General Data Protection Regulation (GDPR). Because no personal data is collected or processed by this application, no legal basis for processing is required and no data subject rights (access, rectification, erasure, portability, objection) are applicable at the application level. Users in the EEA who have concerns about data processed by third-party infrastructure providers (Render, OpenAI) should refer to those providers&rsquo; respective GDPR disclosures.</p>
+<h2>Information not requested</h2>
+<p>Transatlantic Medical does not ask for user accounts, passwords, patient names, DoD ID numbers, or payment information in these tools. If identifiable information is entered despite the instructions, it will be processed as part of that request. Do not enter it.</p>
 
-<h2>CCPA (California Residents)</h2>
-<p>This application does not collect personal information as defined under the California Consumer Privacy Act (CCPA). No personal information is sold, shared, or disclosed to third parties for commercial purposes. California residents therefore have no data subject rights to exercise against this application. Any data processed by third-party providers is governed by their respective CCPA disclosures.</p>
+<h2>Retention</h2>
+<p>Transatlantic Medical does not maintain user accounts or a database of chat transcripts for these tools. AI sessions are transient service sessions. Third-party providers handle data under their own policies for the processing described above.</p>
 
-<h2>Changes to This Policy</h2>
-<p>This policy may be updated periodically. Continued use of the application after changes are posted constitutes acceptance of the revised policy.</p>
+<h2>Children</h2>
+<p>These tools are intended for clinicians, medics, and trainees. They are not directed to children under 13.</p>
+
+<h2>Changes to this policy</h2>
+<p>This policy may be updated when the tools or services change. The date at the top shows the current version.</p>
 
 <h2>Contact</h2>
 <p>For questions about this policy, contact: <a href="mailto:prolonged.sim@gmail.com">prolonged.sim@gmail.com</a></p>
@@ -68,7 +70,7 @@ footer a{color:#0b5563}
 <p><a href="role1-student-instructions.html">Role1 Student Instructions</a> &middot;
 <a href="foxtwo-student-instructions.html">FoxTwo Student Instructions</a> &middot;
 <a href="privacy-policy.html">Privacy Policy</a></p>
-<p>CCT_EDGE / PFC_EDGE. Educational use only. Not medical advice.</p>
+<p>Transatlantic Medical. Clinical decision support and training; not a substitute for clinical judgment or medical direction.</p>
 </footer>
 <script data-goatcounter="https://transatlanticmed.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

@@ -90,8 +90,15 @@ p.lede { color: var(--muted); margin: 0 0 16px; }
 .brought-by-line { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 10px; }
 .hero-logo { max-width: 320px; width: 92%; height: auto; }
 .trust-strip { font-family: "Source Serif 4", Georgia, "Times New Roman", serif; text-align: center; color: var(--muted); font-size: 1rem; margin: 2px 0 20px; }
-.choose-heading { text-align: center; font-size: 1.8rem; margin: 8px 0 16px; }
-.tool-logo { max-height: 150px; width: auto; max-width: 100%; margin: 4px auto 30px; }
+.choose-heading { text-align: center; font-size: 1.45rem; margin: 4px 0 12px; }
+.site-masthead { text-align: center; padding: 4px 0 2px; }
+.masthead-logo { width: min(230px, 72vw); height: auto; margin: 0 auto 2px; }
+.masthead-sub { font-family: "Source Serif 4", Georgia, "Times New Roman", serif; color: var(--ink); font-size: 1.15rem; margin: 0 0 2px; }
+.masthead-byline { color: var(--muted); font-size: 0.92rem; margin: 0 0 8px; }
+.source-line { color: var(--muted); font-size: 0.92rem; line-height: 1.35; margin: 0 0 12px !important; }
+.tool-actions { margin: 0 0 12px; }
+.tool-card { padding: 16px; }
+.tool-logo { max-height: 92px; width: auto; max-width: 100%; margin: 2px auto 10px; }
 
 /* ---- About page ---- */
 .about-layout { display: flex; gap: 24px; align-items: flex-start; }
@@ -161,7 +168,7 @@ p.lede { color: var(--muted); margin: 0 0 16px; }
   }
 }
 .tool-card { display: flex; flex-direction: column; }
-.tool-card h3 { font-size: 2.15rem; line-height: 1.05; margin: 2px 0 12px; }
+.tool-card h3 { font-size: 1.9rem; line-height: 1.05; margin: 2px 0 6px; }
 .tool-card .tag {
   display: inline-block;
   font-size: 0.8rem;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Role1 &amp; FoxTwo — Clinical Decision Tools</title>
+<title>Transatlantic Medical | Clinical Decision &amp; Training Tools</title>
 <!-- Cache-bust: bump ?v= on app.js and styles.css with every push that
      changes them, so browsers never serve a cached copy of the old file.
      (GitHub Pages has no cache invalidation; a new URL is the only way
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261201fieldtools">
+<link rel="stylesheet" href="styles.css?v=20261202feedback">
 </head>
 <body>
 
@@ -22,20 +22,11 @@
 
   <!-- ============ VIEW 1: TOOL PICKER ============ -->
   <section id="view-picker" aria-label="Choose a tool">
-    <div class="tools-banner">
-      <div class="banner-logos" aria-label="Role1, FoxTwo, and AI-TMC">
-        <img src="assets/pfc-edge-logo.png?v=20261128s" alt="Role1">
-        <img src="assets/cct-edge-logo.png?v=20261128s" alt="FoxTwo">
-        <img src="assets/ai-tmc-logo.png?v=20261128s" alt="AI-TMC">
-      </div>
-      <p class="tools-banner-sub">AI-enabled clinical decision and medical simulation tools</p>
-    </div>
-    <hr class="banner-rule">
-    <div class="brought-by">
-      <p class="brought-by-line">Brought to you by</p>
-      <img src="assets/transatlantic-logo.png" alt="Transatlantic Medical" class="hero-logo">
-    </div>
-    <p class="trust-strip">Developed by Dr. Matthew Delaney. Grounded in Joint Trauma System clinical practice guidelines.</p>
+    <header class="site-masthead">
+      <img src="assets/transatlantic-logo.png" alt="Transatlantic Medical" class="masthead-logo">
+      <p class="masthead-sub">Clinical decision and training tools for austere care</p>
+      <p class="masthead-byline">Developed by Dr. Matthew Delaney</p>
+    </header>
     <h2 class="choose-heading">Choose your tool:</h2>
 
     <div class="tool-grid">
@@ -43,45 +34,45 @@
         <span class="tag">Prolonged field care</span>
         <img src="assets/pfc-edge-logo.png?v=20261128s" alt="PFC_EDGE" class="tool-logo">
         <h3>Role1</h3>
-        <p><strong>Role1</strong> is the clinical decision tool — point-of-care support
-        for frontline clinicians providing prolonged field care.</p>
-        <p><strong>PFC_EDGE</strong> is the simulation engine inside Role1 — it runs
-        training scenarios so you can practice using the tool.</p>
+        <p class="source-line">Sources: JTS clinical practice guidelines and prolonged field care references.</p>
+        <div class="tool-actions">
+          <button type="button" class="cdt-now" data-cdt="role1">Use Role1 now</button>
+          <button type="button" class="secondary" data-train="role1">Train with scenarios</button>
+        </div>
+        <p>Clinical decision support for prolonged field care. PFC_EDGE is the simulation engine inside Role1 for scenario training.</p>
         <div class="links">
           <a href="docs/role1-what-is.html">What is Role1?</a>
         </div>
-        <button type="button" class="cdt-now" data-cdt="role1">Use Role1 now</button>
-        <button type="button" class="secondary" data-train="role1">Train with scenarios</button>
       </article>
 
       <article class="card tool-card foxtwo">
         <span class="tag">Critical care en route</span>
         <img src="assets/cct-edge-logo.png?v=20261128s" alt="CCT_EDGE" class="tool-logo">
         <h3>FoxTwo</h3>
-        <p><strong>FoxTwo</strong> is the clinical decision tool — decision support and
-        reasoning for critical care transport.</p>
-        <p><strong>CCT_EDGE</strong> is the simulation engine inside FoxTwo — it runs
-        transport training scenarios so you can practice using the tool.</p>
+        <p class="source-line">Sources: JTS clinical practice guidelines and critical care transport references.</p>
+        <div class="tool-actions">
+          <button type="button" class="cdt-now" data-cdt="foxtwo">Use FoxTwo now</button>
+          <button type="button" class="secondary" data-train="foxtwo">Train with scenarios</button>
+        </div>
+        <p>Decision support and reasoning for critical care transport. CCT_EDGE is the simulation engine inside FoxTwo for transport scenario training.</p>
         <div class="links">
           <a href="docs/foxtwo-what-is.html">What is FoxTwo?</a>
         </div>
-        <button type="button" class="cdt-now" data-cdt="foxtwo">Use FoxTwo now</button>
-        <button type="button" class="secondary" data-train="foxtwo">Train with scenarios</button>
       </article>
 
       <article class="card tool-card aitmc">
         <span class="tag">Sick call</span>
         <img src="assets/ai-tmc-logo.png?v=20261128s" alt="AI-TMC" class="tool-logo">
         <h3>AI-TMC</h3>
-        <p><strong>AI-TMC</strong> is a sick call assistant built on Algorithm-Directed
-        Troop Medical Care. Describe the complaint and findings; it routes the case
-        to the ADTMC protocol, flags red flags, and states the disposition.</p>
-        <p>AI-TMC has no scenarios and no after-action report. It supports screening
-        under supervision and does not replace the supervising provider or local SOP.</p>
+        <p class="source-line">Source: Algorithm-Directed Troop Medical Care (ADTMC).</p>
+        <div class="tool-actions">
+          <button type="button" class="cdt-now" data-cdt="aitmc">Use AI-TMC now</button>
+          <button type="button" class="secondary" data-dd689="standalone">Generate DD689</button>
+        </div>
+        <p>Sick call screening support under supervision. AI-TMC routes the complaint to the ADTMC protocol, flags red flags, and states the disposition. Generate a DD689 after an AI-TMC plan, or by itself without the AI chat.</p>
         <div class="links">
           <a href="docs/ai-tmc-what-is.html">What is AI-TMC?</a>
         </div>
-        <button type="button" class="cdt-now" data-cdt="aitmc">Use AI-TMC now</button>
       </article>
     </div>
 
@@ -119,8 +110,8 @@
         <li><span class="tool-label">All tools —</span>
           <a href="docs/privacy-policy.html">Privacy policy</a></li>
       </ul>
-      <p class="lede" style="margin:12px 0 0;">These tools support clinical reasoning.
-      They do not replace clinical judgement, local protocols, or medical direction.</p>
+      <p class="lede" style="margin:12px 0 0;">These tools support clinical reasoning and training.
+      They do not replace clinical judgment, local protocols, supervising provider direction, or medical direction.</p>
     </section>
   </section>
 
@@ -257,7 +248,7 @@
 
       <div id="chat-error" class="status error hidden" role="alert"></div>
 
-      <p class="chat-disclaimer" id="chat-disclaimer">Educational use only — not medical advice, and not a substitute for medical direction.</p>
+      <p class="chat-disclaimer" id="chat-disclaimer">Clinical decision support and training. Not a substitute for clinical judgment, local protocols, supervising provider direction, or medical direction.</p>
 
       <form id="chat-form">
         <label for="chat-input">Your message</label>
@@ -342,7 +333,7 @@
 
 <script src="config.js"></script>
 <script src="vendor/pdf-lib.min.js"></script>
-<script src="app.js?v=20261130foxtwoassets"></script>
+<script src="app.js?v=20261202feedback"></script>
 <script data-goatcounter="https://transatlanticmed.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
