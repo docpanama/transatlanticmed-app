@@ -38,7 +38,8 @@
     dd689EncounterId: null,
     dd689PdfFile: null,
     dd689Standalone: false,
-    pendingStandaloneDd689: false
+    pendingStandaloneDd689: false,
+    dd689OnlyView: false
   };
 
   // ---- DOM helpers ----
@@ -238,9 +239,7 @@
 
   document.querySelectorAll("[data-dd689]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      state.pendingStandaloneDd689 = true;
-      var aitmcBtn = document.querySelector('[data-cdt="aitmc"]');
-      if (aitmcBtn) aitmcBtn.click();
+      openStandaloneDd689Only();
     });
   });
 
@@ -519,6 +518,8 @@
     state.aarPending = false;
     state.aarDone = false;
     cdtTranscript = stored.messages.slice();
+    state.dd689OnlyView = false;
+    show($("chat-card"));
     $("chat-title").textContent = toolName(tool) + " session";
     $("session-meta").textContent = tool === "aitmc" ? "" : "Clinical decision support — no scenario";
     $("chat-guide-link").href = guideHref(tool);
@@ -556,6 +557,8 @@
     // A fresh session starts a fresh transcript (CDT only; scenario
     // sessions are not persisted).
     if (state.selectedScenarioId === null) cdtTranscript = [];
+    state.dd689OnlyView = false;
+    show($("chat-card"));
     $("chat-title").textContent = toolName(state.tool) + " session";
     var scenario = state.scenarios.find(function (s) { return String(s.id) === String(state.selectedScenarioId); });
     $("session-meta").textContent = state.selectedScenarioId === null
@@ -791,6 +794,30 @@
     if (btn) btn.click();
   }
 
+  function openStandaloneDd689Only() {
+    state.tool = "aitmc";
+    state.selectedScenarioId = null;
+    state.sessionId = null;
+    state.sessionEnded = false;
+    state.aarPending = false;
+    state.aarDone = false;
+    state.dd689OnlyView = true;
+    state.dd689Standalone = true;
+    state.dd689Payload = {};
+    state.dd689EncounterId = null;
+    state.dd689PdfFile = null;
+    $("chat-title").textContent = "DD689 generator";
+    $("session-meta").textContent = "No AI chat";
+    $("chat-guide-link").href = guideHref("aitmc");
+    $("chat-guide-link").textContent = guideText("aitmc");
+    hide($("chat-card"));
+    updateDd689StandaloneVisibility();
+    populateDd689Form();
+    show($("dd689-form-panel"));
+    goToView("chat", { force: true });
+    $("dd689-form-panel").scrollIntoView({ block: "nearest" });
+  }
+
   function updateDd689StandaloneVisibility() {
     var card = $("dd689-standalone-card");
     if (!card) return;
@@ -814,6 +841,7 @@
     var p = state.dd689Payload || {};
     var now = new Date();
     var ymd = now.getFullYear() + String(now.getMonth() + 1).padStart(2, "0") + String(now.getDate()).padStart(2, "0");
+    clearError($("dd689-error"));
     $("dd689-date").value = ymd;
     $("dd689-encounter-id").value = state.dd689EncounterId || "";
     hide($("dd689-download"));
@@ -1048,7 +1076,9 @@
       show($("dd689-download"));
       link.click();
     } catch (e) {
-      addMessage("system", errorMessage(e, "generating the DD689"));
+      var dd689Msg = errorMessage(e, "generating the DD689");
+      if (state.dd689OnlyView) showError($("dd689-error"), dd689Msg);
+      else addMessage("system", dd689Msg);
     } finally {
       btn.disabled = false;
     }
@@ -1064,7 +1094,11 @@
         addMessage("system", "Share sheet is not available here. Download the PDF and attach it from Downloads or Files.");
       }
     } catch (e) {
-      if (!e || e.name !== "AbortError") addMessage("system", errorMessage(e, "sharing the DD689"));
+      if (!e || e.name !== "AbortError") {
+        var shareMsg = errorMessage(e, "sharing the DD689");
+        if (state.dd689OnlyView) showError($("dd689-error"), shareMsg);
+        else addMessage("system", shareMsg);
+      }
     }
   });
 
