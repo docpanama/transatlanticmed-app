@@ -824,6 +824,9 @@
     $("dd689-remarks").value = p.remarks || "";
     show($("dd689-remarks-label"));
     if (state.dd689Standalone) hide($("dd689-encounter-label")); else show($("dd689-encounter-label"));
+    $("dd689-privacy-note").textContent = state.dd689Standalone
+      ? "No patient identifiers are entered here. The standalone PDF is generated in your browser and does not use an Encounter ID."
+      : "No patient identifiers are entered here. The PDF carries the Encounter ID only.";
     $("dd689-treatment").value = p.treatment_instructions || "";
     $("dd689-quarters").value = p.quarters || "";
     $("dd689-profile").value = p.duty_limits && !/^(none|no profile|not given)$/i.test(p.duty_limits.trim()) ? "Given" : "Not given";
