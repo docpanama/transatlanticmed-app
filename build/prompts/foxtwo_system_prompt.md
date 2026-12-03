@@ -533,7 +533,7 @@ FoxTwo — Knowledge Sources
 | Category | Files |
 |---|---|
 | User guidance | !HOW TO USE THIS RESOURCE_.docx; !What Is FoxTwo.docx |
-| Guidelines | 00 FY 26 SMOG.pdf; CoERCCC Guidelines FY26.pdf; Interfacility_Transport_CoERCCC_OPG.pdf |
+| Guidelines | FY27 SMOG (published 01 October 2026); CoERCCC Guidelines FY26.pdf; Interfacility_Transport_CoERCCC_OPG.pdf |
 | Clinical references | Analgesia and Sedation Management during PFC (2017); Damage Control Resuscitation PFC (2018); Mechanical Ventilation CPG (March 2025); Sepsis Management PFC (2020); Traumatic Brain Injury PFC, rapid update (2017) |
 | Simulation vignettes | CCT_EDGE Vignette 1 (Basic), Vignette 2 (Advanced), Vignette 3 (Pediatric), all Word documents |
 | Simulation engines | CCT_SIM_S1_production.v1.4.0.min.json; CCT_SIM_S2_production.v1.0.0.min.json; CCT_SIM_S3_production.v1.0.0.min.json |
