@@ -185,10 +185,6 @@
     if (tool === "aitmc") return "What is AI-TMC?";
     return "What is Role1?";
   }
-  function simName(tool) {
-    return tool === "foxtwo" ? "CCT_EDGE" : "PFC_EDGE";
-  }
-
   // ---- Health check (on load) ----
   async function checkHealth() {
     if (!PROXY_URL) {
@@ -254,15 +250,15 @@
       $("start-heading").textContent = "Train with " + toolName(state.tool);
       $("start-lede").textContent = toolName(state.tool) +
         (state.tool === "foxtwo"
-          ? " — critical care en route. Its simulation engine is CCT_EDGE."
-          : " — prolonged field care. Its simulation engine is PFC_EDGE.");
+          ? " — critical care en route."
+          : " — prolonged field care.");
       // "STOP, READ THIS FIRST" box: the two guides, renamed and
       // per-tool. They open in a new tab so the student keeps their place.
       $("start-howto-link").href = state.tool === "foxtwo"
         ? "docs/foxtwo-how-to-use.html" : "docs/role1-how-to-use.html";
       $("start-howto-link").textContent = state.tool === "foxtwo"
-        ? "How to Use CCT_EDGE Transport Simulator"
-        : "How to Use PFC-EDGE Prolonged Care Simulator";
+        ? "How to Use FoxTwo — Critical Care Transport Simulator"
+        : "How to Use Role1 — Prolonged / Austere Care Simulator";
       $("start-student-link").href = state.tool === "foxtwo"
         ? "docs/foxtwo-student-instructions.html" : "docs/role1-student-instructions.html";
       $("role1-disclosure-note").classList.toggle("hidden", state.tool !== "role1");
