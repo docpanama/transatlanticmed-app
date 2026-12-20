@@ -1,8 +1,8 @@
-// Transatlantic Medical service worker.
+// TRANSATLANTICMED service worker.
 // Caches the static shell so the site installs and opens like an app.
 // API/chat traffic goes to the Render proxy (different origin) and is
 // never intercepted. Bump CACHE on shell changes.
-const CACHE = "transatlantic-shell-20261220c";
+const CACHE = "transatlantic-shell-20261220d";
 const SHELL = [
   "./",
   "./index.html",

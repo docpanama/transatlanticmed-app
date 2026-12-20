@@ -1,6 +1,6 @@
 {
-  "name": "Transatlantic Medical",
-  "short_name": "Transatlantic",
+  "name": "TRANSATLANTICMED",
+  "short_name": "TransatlanticMed",
   "description": "Clinical decision and training tools for austere care: Role1, FoxTwo, and AI-TMC.",
   "start_url": "./index.html",
   "scope": "./",
