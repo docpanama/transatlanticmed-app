@@ -93,7 +93,7 @@ p.lede { color: var(--muted); margin: 0 0 16px; }
 .trust-strip { font-family: "Source Serif 4", Georgia, "Times New Roman", serif; text-align: center; color: var(--muted); font-size: 1rem; margin: 2px 0 20px; }
 .choose-heading { text-align: center; font-size: 1.45rem; margin: 4px 0 12px; }
 .site-masthead { text-align: center; padding: 4px 0 2px; }
-.masthead-logo { width: min(230px, 72vw); height: auto; margin: 0 auto 2px; }
+.masthead-logo { width: min(430px, 94vw); height: auto; margin: 0 auto 2px; }
 .masthead-sub { font-family: "Source Serif 4", Georgia, "Times New Roman", serif; color: var(--ink); font-size: 1.15rem; margin: 0 0 2px; }
 .masthead-byline { color: var(--muted); font-size: 0.92rem; margin: 0 0 8px; }
 .source-line { color: var(--muted); font-size: 0.92rem; line-height: 1.35; margin: 0 0 12px !important; }
